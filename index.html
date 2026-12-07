@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rewind Vault is a Kuala Lumpur record shop selling vinyl records, plus turntables and other music players.">
+  <title>Rewind Vault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Lets keyboard users jump past the navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Header: logo | main links ........ cart, sign in, theme ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Rewind Vault</a>
+
+      <!--right after the logo-->
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+
+      <!--far right -->
+      <div class="site-header__actions">
+        <!-- Cart (cart.js) -->
+        <a class="header-link" href="cart.html">Cart (<span id="cart-count" aria-live="polite">0</span>)</a><!--polite means dontbreak down user-->
+        <!-- Login (Login.js) -->
+        <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+        <!-- Dark / light (theme.js) -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">&#9728;</button>
+      </div><!-- aria label means only have icon no word-->
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!--1.Title + curved carousel-->
+    <section class="carousel" aria-labelledby="page-heading">
+
+      <!--Background decoration:vinyl disc--><!-- alt="" means decorative image-->
+      <div class="vinyl-bg" aria-hidden="true">     <!-- aria-hidden="true" means decorative image-->
+        <div class="vinyl vinyl--1">                <!-- two class vinyl means use the same styles-->
+          <img src="images/Starboy.jpg" alt="">      <!-- vinyl--number means individual style-->
+          <span class="vinyl__disc"></span>        <!-- alt="" means decorative image-->
+        </div>
+        <div class="vinyl vinyl--2">
+          <img src="images/Spider-Man.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--3">
+          <img src="images/Raye.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--4">
+          <img src="images/Bad.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--5">
+          <img src="images/TS1989.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--6">
+          <img src="images/TS-Evermore.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--7">
+          <img src="images/TW-AfterHours.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--8">
+          <img src="images/KW-GhostTown.webp" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--9">
+          <img src="images/KW-Collage.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+        <div class="vinyl vinyl--10">
+          <img src="images/KW-Graduation.jpg" alt="">
+          <span class="vinyl__disc"></span>
+        </div>
+      </div>
+
+
+        <!--Main heading -->
+      <h1 id="page-heading" class="page-title">
+        Vinyl records <em>&amp; music gear.</em>
+      </h1>
+
+      <!--The curved mask-->
+      <div class="carousel__window">  <!-- aria-label means the element has a label for accessibility -->
+        <!--The track-->        <!-- tabindex="0" means can be focused and scrolled with keyboard-->
+        <ul class="carousel__track" tabindex="0" aria-label="Featured items, scroll sideways">
+          <li class="carousel__slide">
+            <a href="shop.html"> <!-- 这些 href shopthml 我还在想要不要保留-->
+              <img src="images/AbbeyRoad.jpg" alt="The Beatles Abbey Road vinyl record on a turntable">
+              <span class="carousel__caption">Abbey Road</span> <!-- this line is display the word-->
+            </a>
+          </li>
+          <li class="carousel__slide">
+            <a href="shop.html">
+              <img src="images/Sony.jpg" alt="Sony Walkman portable cassette player">
+              <span class="carousel__caption">Sony Walkman</span>
+            </a>
+          </li>
+          <li class="carousel__slide">
+            <a href="shop.html">
+              <img src="images/Nirvana.jpg" alt="Nirvana Nevermind vinyl record next to its sleeve">
+              <span class="carousel__caption">Nevermind</span>
+            </a>
+          </li>
+          <li class="carousel__slide">
+            <a href="shop.html">
+              <img src="images/ipod.jpg" alt="Classic white iPod with click wheel">
+              <span class="carousel__caption">iPod Classic</span>
+            </a>
+          </li>
+          <li class="carousel__slide">
+            <a href="shop.html">
+              <img src="images/vinyl.jpg" alt="Pink Floyd The Dark Side of the Moon vinyl record on a turntable">
+              <span class="carousel__caption">The Dark Side of the Moon</span>
+            </a>
+          </li>
+          <li class="carousel__slide">
+            <a href="shop.html">
+              <img src="images/Spider-Man.jpg" alt="Spider-Man soundtrack vinyl record cover">
+              <span class="carousel__caption">Spider-Man Soundtrack</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!--next buttons ////  aria-label gives each a readable name -->
+      <div class="carousel__controls">                                                      <!--&larr; is ←，&rarr; is →-->
+        <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Previous item">&larr;</button>
+        <button class="carousel__btn" id="carousel-next" type="button" aria-label="Next item">&rarr;</button>
+      </div>
+    </section>
+
+    <!--2.About the shop-->
+    <section class="features" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">About Rewind Vault</h2>
+
+      <ul class="features__list">
+        <li class="feature">
+          <h3>A Kuala Lumpur record shop</h3>
+          <p>We sell vinyl records, old and new, plus turntables and other music players.</p>
+        </li>
+        <li class="feature">
+          <h3>Honestly graded</h3>
+          <p>Every item is tagged New, Good or Fair, so you know exactly what you are getting.</p>
+        </li>
+        <li class="feature">
+          <h3>Clearly dated</h3>
+          <p>We list the decade of every pressing, from 1960s classics to today's releases.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!--3a. Staff picks: Western records-->
+    <section class="shelf" aria-labelledby="western-heading">
+
+      <!-- Heading on the left, "View all" on the right.--> 
+      <div class="shelf__header">
+        <h2 id="western-heading" class="shelf__title">Staff Picks: Western</h2>
+        <a class="shelf__link" href="shop.html" aria-label="View all Western records">View all</a>
+      </div><!--aria-label gives each "View all" link a unique name for screen readers -->
+
+      <div class="record-grid">
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/Bad.jpg" alt="Michael Jackson Bad album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Michael Jackson: Bad &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">1980s &middot; Good</p>
+          <p class="record-card__price">RM260<span class="record-card__cents">.00</span></p>
+        </article> <!--vinyl__disc control background and style-->
+                    <!--record-card__dics control size and position-->
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/Starboy.jpg" alt="The Weeknd Starboy album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">The Weeknd: Starboy &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2010s &middot; New</p>
+          <p class="record-card__price">RM189<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/KW-Graduation.jpg" alt="Kanye West Graduation album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Kanye West: Graduation &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2000s &middot; Good</p>
+          <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/TS1989.jpg" alt="Taylor Swift 1989 album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Taylor Swift: 1989 &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2010s &middot; New</p>
+          <p class="record-card__price">RM219<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/TS-Evermore.jpg" alt="Taylor Swift evermore album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Taylor Swift: evermore &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM209<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/TW-AfterHours.jpg" alt="The Weeknd After Hours album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">The Weeknd: After Hours &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/hit-me-hard-and-soft.jpg" alt="Billie Eilish Hit Me Hard and Soft album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Billie Eilish: Hit Me Hard and Soft &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM229<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/SOS.png" alt="SZA SOS album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">SZA: SOS &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/Raye.jpg" alt="RAYE My 21st Century Blues album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">RAYE: My 21st Century Blues &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM179<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/I-love-u-so.jpg" alt="The Walters I Love You So single cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">The Walters: I Love You So &ndash; 7&Prime; Single</h3>
+          </a>
+          <p class="record-card__meta">2010s &middot; Good</p>
+          <p class="record-card__price">RM89<span class="record-card__cents">.00</span></p>
+        </article>
+
+      </div>
+    </section>
+
+    <!--3b. Staff picks: Chinese records-->
+    <section class="shelf" aria-labelledby="chinese-heading">
+      <div class="shelf__header">
+        <h2 id="chinese-heading" class="shelf__title">Staff Picks: Chinese</h2>
+        <a class="shelf__link" href="shop.html" aria-label="View all Chinese records">View all</a>
+      </div>
+
+      <div class="record-grid">
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/u87.jpg" alt="Eason Chan U87 album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Eason Chan: U87 &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">2000s &middot; Good</p>
+          <p class="record-card__price">RM329<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/8dimension.jpg" alt="8 Dimensions album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">8 Dimensions &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">Mandarin &middot; Good</p>
+          <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/Free-Soul.jpg" alt="Free Soul album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Free Soul &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">Mandarin &middot; Good</p>
+          <p class="record-card__price">RM249<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/heart-beat.jpg" alt="Heart Beat album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Heart Beat &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">Mandarin &middot; New</p>
+          <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__art">
+              <img class="record-card__sleeve" src="images/Groupies.jpg" alt="Groupies album cover" loading="lazy">
+              <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+            </div>
+            <h3 class="record-card__title">Groupies &ndash; Vinyl LP</h3>
+          </a>
+          <p class="record-card__meta">Mandarin &middot; New</p>
+          <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+        </article>
+
+      </div>
+    </section>
+
+    <!--4. Turntables and record players -->
+    <section class="shelf" aria-labelledby="players-heading">
+
+      <div class="shelf__header">
+        <h2 id="players-heading" class="shelf__title">Turntables &amp; Players</h2>
+        <a class="shelf__link" href="shop.html" aria-label="View all turntables and players">View all</a>
+      </div>
+
+      <div class="gear-grid">
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__photo-frame">
+              <img class="record-card__photo" src="images/technics-sl1200.jpg"
+                   alt="Silver Technics SL-1200 direct-drive turntable" loading="lazy">
+            </div>
+            <h3 class="record-card__title">Technics SL-1200 &ndash; Direct-Drive Turntable</h3>
+          </a>
+          <p class="record-card__meta">1980s &middot; Good</p>
+          <p class="record-card__price">RM3,800<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__photo-frame">
+              <img class="record-card__photo" src="images/at-lp60x.jpg"
+                   alt="Black Audio-Technica AT-LP60X belt-drive turntable" loading="lazy">
+            </div>
+            <h3 class="record-card__title">Audio-Technica AT-LP60X &ndash; Automatic Turntable</h3>
+          </a>
+          <p class="record-card__meta">2020s &middot; New</p>
+          <p class="record-card__price">RM799<span class="record-card__cents">.00</span></p>
+        </article>
+
+        <article class="record-card">
+          <a class="record-card__link" href="shop.html">
+            <div class="record-card__photo-frame">
+              <img class="record-card__photo" src="images/crosley-cruiser.jpg"
+                   alt="Crosley Cruiser portable suitcase record player with the lid open" loading="lazy">
+            </div>
+            <h3 class="record-card__title">Crosley Cruiser &ndash; Portable Record Player</h3>
+          </a>
+          <p class="record-card__meta">2010s &middot; Good</p>
+          <p class="record-card__price">RM329<span class="record-card__cents">.00</span></p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!--Footer-->
+  <footer class="site-footer">
+    <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+  </footer>
+
+  <script src="js/carousel.js"></script>
+</body>
+</html>
