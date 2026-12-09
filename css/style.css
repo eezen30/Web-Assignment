@@ -1,50 +1,50 @@
 /* Rewind Vault - style.css
-   dark by default, light theme when html has data-theme="light" */
-/* 【整份文件】默认深色主题；<html> 带 data-theme="light" 时切换成浅色 */
+   【全站共用样式】每一页都会载入这个文件：
+   颜色、字体、导航栏、标题、商品陈列、页尾。
+   默认深色主题；<html> 带 data-theme="light" 时切换成浅色。
+   只有某一页才用的样式，放在那一页自己的 CSS（home.css、shop.css…） */
 
 
 /* =====================================================================
-   1. CSS 变量（设计 token）
+   1. CSS 变量：颜色、字体、间距
+   :root = 网页最外层的 <html>，变量放这里全站都能用。
+   其他 CSS 文件一律用 var(--变量名)，不要写死颜色
    ===================================================================== */
-
-/* :root = 整个网页最外层的 <html>。变量放这里，全站任何地方都能用 */
 :root {
   /* ---- 颜色 ---- */
-  --bg: #1a1714;        /* 页面背景：暗房棕黑 */
-  --surface: #25211c;   /* 卡片、区块背景：比背景亮一点 */
-  --text: #efe7d6;      /* 主要文字：旧纸张的米白 */
-  --muted: #b8ab96;     /* 次要文字：比较淡的说明文字 */
-  --border: #3a332b;    /* 边框线 */
-  --accent: #e0b44a;    /* 强调色（用在文字上）：芥末黄 */
-  --mustard: #d9a520;   /* 芥末黄（用在底色、线条上） */
-  --on-mustard: #1a1714;/* 放在芥末黄底色上的文字颜色（深色才看得清） */
+  --bg: #1a1714;         /* 页面背景：暗房棕黑 */
+  --surface: #25211c;    /* 卡片、区块背景：比背景亮一点 */
+  --text: #efe7d6;       /* 主要文字：旧纸张的米白 */
+  --muted: #b8ab96;      /* 次要文字：比较淡的说明 */
+  --border: #3a332b;     /* 边框线 */
+  --accent: #e0b44a;     /* 强调色（用在文字上）：芥末黄 */
+  --mustard: #d9a520;    /* 芥末黄（用在底色、线条上） */
+  --on-mustard: #1a1714; /* 放在芥末黄底色上的文字颜色 */
 
-  /* ---- 字体 ----
-     逗号后面是“后备字体”：第一个没有安装或载入失败时，依次改用下一个 */
-  --heading: "Playfair Display", Georgia, serif;     /* 标题：衬线体 */
-  --mono: "Courier Prime", "Courier New", monospace; /* 小标签：打字机字体 */
+  /* ---- 字体：逗号后面是后备字体，前一个没有时依次改用下一个 ---- */
+  --heading: "Playfair Display", Georgia, serif;          /* 标题：衬线体 */
+  --mono: "Courier Prime", "Courier New", monospace;      /* 小标签：打字机字体 */
   --body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* 内文：无衬线体 */
 
-  /* ---- 间距 ----
-     rem = 相对于网页根字体大小（通常 16px）。1rem ≈ 16px */
-  --space-s: 0.5rem;    /* 约 8px */
-  --space-m: 1rem;      /* 约 16px */
-  --space-l: 1.5rem;    /* 约 24px */
-  --space-xl: 2.5rem;   /* 约 40px */
+  /* ---- 间距：rem 相对于根字体大小，1rem 约等于 16px ---- */
+  --space-s: 0.5rem;     /* 约 8px */
+  --space-m: 1rem;       /* 约 16px */
+  --space-l: 1.5rem;     /* 约 24px */
+  --space-xl: 2.5rem;    /* 约 40px */
 }
 
 /* 【浅色主题】
-   [data-theme="light"] 是“属性选择器”：选中带有这个属性的元素。
-   theme.js 切换主题时会改 <html> 的 data-theme，
-   这里就把同名变量换成浅色的值，整个网站一起变色。
-   没写到的变量（例如 --mustard）沿用 :root 的值 */
+   [data-theme="light"] 是属性选择器：选中带有这个属性的元素。
+   theme.js 切换主题时改 <html> 的 data-theme，
+   这里把同名变量换成浅色的值，全站一起变色。
+   没写到的变量（例如 --mustard）沿用上面 :root 的值 */
 [data-theme="light"] {
-  --bg: #efe7d6;        /* 背景变成旧纸张色 */
+  --bg: #efe7d6;         /* 背景变成旧纸张色 */
   --surface: #f8f3e8;
-  --text: #2b2620;      /* 文字变成深色墨水 */
+  --text: #2b2620;       /* 文字变成深色墨水 */
   --muted: #6b6155;
   --border: #d9ccb4;
-  --accent: #7a5a10;    /* 浅底上黄色字看不清，改成深一点的古金色 */
+  --accent: #7a5a10;     /* 浅底上黄字看不清，改成深一点的古金色 */
   --on-mustard: #2b2620;
 }
 
@@ -53,57 +53,55 @@
    2. 基础设定
    ===================================================================== */
 
-/* * = 选中所有元素。
-   border-box：元素的 width 包含 padding 和 border。
-   没有它的话，width: 100% 再加 padding 会比父元素还宽、超出版面 */
+/* * 选中所有元素。
+   border-box：width 包含 padding 和 border，
+   否则 width: 100% 再加 padding 会超出父元素 */
 * {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;                       /* 去掉浏览器默认的页面外边距 */
-  background: var(--bg);           /* 使用变量：背景色 */
-  color: var(--text);              /* 使用变量：文字颜色 */
+  margin: 0;                        /* 去掉浏览器默认的页面外边距 */
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--body);
-  line-height: 1.7;                /* 行高 = 字体大小的 1.7 倍，阅读比较舒服 */
-  overflow-x: hidden;              /* 裁掉超出屏幕左右的内容，避免横向滚动条
-                                      （轮播和唱片区块故意比 main 宽） */
+  line-height: 1.7;                 /* 行高 = 字体大小的 1.7 倍，阅读舒服 */
+  overflow-x: hidden;               /* 裁掉超出屏幕左右的内容，避免横向滚动条 */
   transition: background 0.3s, color 0.3s; /* 切换主题时颜色 0.3 秒渐变 */
 }
 
-/* 三种标题共用的设定，逗号表示“同时选中” */
+/* 三种标题共用：逗号表示同时选中 */
 h1, h2, h3 {
   font-family: var(--heading);
-  font-weight: 500;                /* 字重 500：比一般粗体细，看起来比较优雅 */
-  line-height: 1.2;                /* 标题行高小一点，比较紧凑 */
-  margin: 0 0 var(--space-m);      /* 上 右 下 左 的简写：只有下方留 16px */
+  font-weight: 500;                 /* 比粗体细一点，较优雅 */
+  line-height: 1.2;
+  margin: 0 0 var(--space-m);       /* 上 右 下 左：只有下方留空 */
 }
 
 h2 { font-size: 1.8rem; }
 h3 { font-size: 1.25rem; }
 
-p { margin: 0 0 var(--space-m); }  /* 段落之间留空 */
+p { margin: 0 0 var(--space-m); }   /* 段落之间留空 */
 
 img {
-  display: block;                  /* 图片默认是 inline，下方会有小缝隙；改成 block 就没有 */
-  max-width: 100%;                 /* 图片永远不会比容器宽：响应式图片的基本做法 */
+  display: block;                   /* 去掉图片下方的小缝隙 */
+  max-width: 100%;                  /* 图片不会比容器宽：响应式图片的基本做法 */
 }
 
 /* 【键盘焦点外框】
-   :focus-visible = 用键盘（Tab）选中时才出现，滑鼠点击时不会出现。
-   ⚠️ 原本只有 a 和 button。轮播的 <ul tabindex="0"> 两者都不是，
-      被 Tab 选中时会没有外框，所以加上 [tabindex] */
+   :focus-visible 只在用键盘（Tab）选中时出现，滑鼠点击不会出现。
+   [tabindex] 是为了让 tabindex="0" 的元素（例如轮播）也有外框 */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--accent);/* 3px 的黄色外框 */
-  outline-offset: 3px;             /* 外框和元素之间留 3px 空隙 */
+  outline: 3px solid var(--accent); /* 3px 黄色外框 */
+  outline-offset: 3px;              /* 外框和元素之间隔 3px */
 }
 
 /* 主要内容区 */
 main {
-  max-width: 1200px;               /* 最宽 1200px，大屏幕上不会拉得太宽 */
-  margin: 0 auto;                  /* 左右 auto = 水平置中（经典写法） */
+  max-width: 1200px;                /* 最宽 1200px */
+  margin: 0 auto;                   /* 左右 auto = 水平置中 */
   padding: var(--space-xl) var(--space-m); /* 上下 40px，左右 16px */
 }
 
@@ -113,40 +111,40 @@ main {
    ===================================================================== */
 
 .skip-link {
-  position: absolute;              /* 脱离正常排版，可以自由定位 */
-  top: -3rem;                      /* 平时移到画面上方外面，看不到 */
+  position: absolute;               /* 脱离正常排版，可以自由定位 */
+  top: -3rem;                       /* 平时移到画面上方外面 */
   left: 1rem;
   padding: 0.5rem 1rem;
   background: var(--mustard);
   color: var(--on-mustard);
   font-weight: bold;
-  z-index: 10;                     /* 叠在其他元素上面 */
+  z-index: 10;                      /* 叠在其他元素上面 */
 }
 
 /* 被 Tab 选中时滑进画面。
-   为什么不用 display: none？因为 display: none 的元素完全不能被选中 */
+   不用 display: none，因为那样的元素完全不能被选中 */
 .skip-link:focus {
   top: 1rem;
 }
 
 
 /* =====================================================================
-   4. Header（导航栏）
+   4. 导航栏（每一页都一样）
    ===================================================================== */
 
 .site-header {
   background: var(--bg);
-  border-bottom: 1px solid var(--border); /* 底部一条细线 */
+  border-bottom: 1px solid var(--border); /* 底部细线 */
 }
 
-/* 导航栏的内层：用 Flexbox 排成一行 */
+/* 内层：用 Flexbox 排成一行 */
 .site-header__inner {
-  display: flex;                   /* Flexbox：子元素横向排列 */
-  flex-wrap: wrap;                 /* 空间不够时允许换行 */
-  align-items: center;             /* 子元素垂直置中 */
-  gap: 0.5rem 1.5rem;              /* 间距：上下 0.5rem、左右 1.5rem */
+  display: flex;                    /* 子元素横向排列 */
+  flex-wrap: wrap;                  /* 空间不够时换行 */
+  align-items: center;              /* 垂直置中 */
+  gap: 0.5rem 1.5rem;               /* 间距：上下 0.5rem、左右 1.5rem */
   max-width: 1440px;
-  margin: 0 auto;                  /* 置中 */
+  margin: 0 auto;                   /* 置中 */
   padding: 0.5rem 1rem;
 }
 
@@ -156,13 +154,12 @@ main {
   font-size: 1.35rem;
   font-weight: bold;
   color: var(--text);
-  text-decoration: none;           /* 去掉链接的下划线 */
-  white-space: nowrap;             /* 店名不换行 */
+  text-decoration: none;            /* 去掉链接下划线 */
+  white-space: nowrap;              /* 不换行 */
 }
 
-/* on phones the links go on their own row */
 /* 【手机版】导航链接换到第二行
-   order: 3 → Flexbox 里改变显示顺序，其他项目默认 order 是 0，所以它排到最后
+   order: 3 → Flexbox 里改变显示顺序，排到最后
    width: 100% → 占满一整行，被挤到新的一行 */
 .site-nav {
   order: 3;
@@ -171,34 +168,34 @@ main {
 
 /* 导航的 <ul> 列表 */
 .nav-list {
-  display: flex;                   /* 链接横向排列 */
+  display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
-  list-style: none;                /* 去掉列表前面的圆点 */
-  margin: 0;                       /* 去掉 <ul> 默认的外边距 */
-  padding: 0;                      /* 去掉 <ul> 默认的左边缩进 */
+  list-style: none;                 /* 去掉圆点 */
+  margin: 0;                        /* 去掉 <ul> 默认外边距 */
+  padding: 0;                       /* 去掉 <ul> 默认左缩进 */
 }
 
-/* 导航链接和右边的 Cart、Sign in 共用的样式 */
+/* 导航链接和右边的 Cart、Sign in 共用 */
 .nav-list a,
 .header-link {
-  display: inline-block;           /* 让 padding 上下也有效 */
+  display: inline-block;            /* 让上下 padding 有效 */
   padding: 0.25rem 0;
   font-size: 0.9rem;
   color: var(--text);
   text-decoration: none;
-  text-underline-offset: 6px;      /* 出现下划线时，和文字之间隔 6px */
+  text-underline-offset: 6px;       /* 下划线和文字隔 6px */
 }
 
-/* 滑鼠移上去时出现下划线 */
+/* 滑鼠移上去出现下划线 */
 .nav-list a:hover,
 .header-link:hover {
   text-decoration: underline;
 }
 
 /* 【当前页面】
-   属性选择器选中 aria-current="page" 的链接：加 2px 粗的黄色下划线。
-   同一个属性同时给屏幕阅读器（读出 current page）和 CSS 用 */
+   选中 aria-current="page" 的链接，加 2px 黄色下划线。
+   同一个属性同时给屏幕阅读器和 CSS 用 */
 .nav-list a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-color: var(--mustard);
@@ -210,35 +207,23 @@ main {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  margin-left: auto;               /* Flexbox 技巧：吃掉左边所有剩余空间，把这组推到最右 */
+  margin-left: auto;                /* 吃掉左边剩余空间，把这组推到最右 */
 }
 
-/* 【圆形按钮】主题切换和轮播左右箭头共用 */
-.theme-toggle,
-.carousel__btn {
-  background: transparent;         /* 透明背景 */
-  color: var(--text);
-  border: 1px solid var(--text);   /* 细边框 */
-  border-radius: 50%;              /* 宽高相等 + 50% 圆角 = 正圆形 */
-  cursor: pointer;                 /* 滑鼠移上去变成手指 */
-  transition: 0.3s;                /* 所有变化 0.3 秒渐变 */
-}
-
-/* 两种按钮只有大小不同 */
+/* 【圆形主题切换按钮】 */
 .theme-toggle {
   width: 2.25rem;
   height: 2.25rem;
+  background: transparent;          /* 透明背景 */
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 50%;               /* 宽高相等 + 50% 圆角 = 正圆形 */
+  cursor: pointer;                  /* 滑鼠变成手指 */
+  transition: 0.3s;                 /* 变化时 0.3 秒渐变 */
 }
 
-.carousel__btn {
-  width: 3.25rem;
-  height: 3.25rem;
-  font-size: 1.3rem;               /* 箭头符号大一点 */
-}
-
-/* 滑鼠移上去：变成黄底深色字 */
-.theme-toggle:hover,
-.carousel__btn:hover {
+/* 滑鼠移上去：黄底深色字 */
+.theme-toggle:hover {
   background: var(--mustard);
   border-color: var(--mustard);
   color: var(--on-mustard);
@@ -246,218 +231,71 @@ main {
 
 
 /* =====================================================================
-   5. 标题
+   5. 标题（每一页都可以用）
    ===================================================================== */
 
-/* 区块标题，例如 About Rewind Vault */
+/* 区块标题：置中 */
 .section-title {
-  text-align: center;              /* 文字置中 */
+  text-align: center;
   margin-bottom: var(--space-xl);
 }
 
-/* little line under the title */
 /* 【标题下的短黄线】
-   ::after = 伪元素，在元素内容后面插入一个 HTML 里不存在的“假元素”。
+   ::after 伪元素：在内容后面插入一个 HTML 里没有的“假元素”。
    content: "" 是必须的，没有它伪元素不会出现 */
 .section-title::after {
   content: "";
-  display: block;                  /* 变成独立一块，才能设定宽高 */
-  width: 3rem;                     /* 线的长度 */
-  height: 2px;                     /* 线的粗细 */
+  display: block;                   /* 独立一块，才能设宽高 */
+  width: 3rem;                      /* 线的长度 */
+  height: 2px;                      /* 线的粗细 */
   background: var(--mustard);
-  margin: 0.5rem auto 0;           /* 上 0.5rem，左右 auto 置中 */
+  margin: 0.5rem auto 0;            /* 左右 auto → 置中 */
 }
 
-/* 主标题：Vinyl records & music gear. */
+/* 页面主标题 */
 .page-title {
   font-family: "Times New Roman", serif;
   font-size: clamp(1.25rem, 5.5vw, 3.5rem); /* clamp(最小, 理想, 最大)：
-                                               字号跟屏幕宽度变（5.5vw），
-                                               但不小于 1.25rem、不大于 3.5rem */
+                                               跟屏幕宽度变，但有上下限 */
   line-height: 1.1;
   text-align: center;
-  white-space: nowrap;             /* 禁止换行，永远只有一行 */
+  white-space: nowrap;              /* 永远只有一行 */
   margin: 1.5rem auto 2.5rem;
 }
 
-/* 标题里 <em> 的部分（& music gear.）变成强调色。
-   <em> 默认就是斜体，所以不用再写 font-style */
+/* 标题里 <em> 的部分变成强调色（<em> 默认是斜体） */
 .page-title em {
   color: var(--accent);
 }
 
 
 /* =====================================================================
-   6. 弧形轮播
+   6. CSS 画的唱片（商品卡片和主页背景都会用到）
    ===================================================================== */
 
-.carousel {
-  position: relative;              /* 让里面 absolute 的背景唱片以这个区块为基准 */
-  isolation: isolate;              /* 建立独立图层：背景唱片的 z-index: -1
-                                      只会排在这个区块后面，不会掉到整个页面背景后面 */
-  padding: 1.5rem 0 2.5rem;
-  margin-bottom: 5rem;
-}
-
-/* the curved top/bottom is an svg mask, got the idea from a tutorial.
-   change 22 / 78 to make the curve bigger or smaller */
-/* 【轮播窗口】
-   1. 突破 main 的 1200px，横跨整个屏幕：
-      width: 100vw → 宽度 = 整个屏幕
-      margin-left: calc(50% - 50vw) → 往左移，刚好对齐屏幕最左边
-      （50% 是 main 宽度的一半，50vw 是屏幕宽度的一半）
-   2. 弧形遮罩 mask-image：
-      模板“不透明”的地方显示，“透明”的地方隐藏。
-      模板是写在 CSS 里的 SVG 形状：上缘往下凹、下缘往上凸。
-      路径 M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z：
-        M0 0         从左上角开始
-        Q50 22 100 0 用曲线画到右上角，中间弯到 22%
-        V100         直线往下到右下角
-        Q50 78 0 100 用曲线画回左下角，中间弯到 78%
-        Z            封闭形状
-      22 和 78 越靠近 50，弧度越大
-   3. 为什么写两次？-webkit- 是浏览器前缀，给部分旧版 Chrome、Safari 用 */
-.carousel__window {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z'/%3E%3C/svg%3E");
-  -webkit-mask-size: 100% 100%;    /* 模板拉伸到和元素一样大 */
-  mask-size: 100% 100%;
-}
-
-/* 【轨道】一排可以横向滑动的图片 */
-.carousel__track {
-  display: flex;                   /* 所有图片排成一行 */
-  gap: 1rem;
-  height: clamp(260px, 38vw, 460px); /* 高度跟屏幕宽度变，介于 260～460px */
-  margin: 0;
-  padding: 0;
-  list-style: none;                /* 去掉 <ul> 的圆点 */
-  overflow-x: auto;                /* 超出的部分可以横向滚动 */
-  scroll-snap-type: x mandatory;   /* 横向滚动停下时，一定要对齐到某一张 */
-  scroll-behavior: smooth;         /* JS 控制滚动时，平滑移动 */
-  scrollbar-width: none;           /* 隐藏滚动条（Firefox） */
-}
-
-/* 隐藏滚动条（Chrome、Edge） */
-.carousel__track::-webkit-scrollbar {
-  display: none;
-}
-
-/* 每一张 */
-.carousel__slide {
-  flex: 0 0 75%;                   /* 不放大、不缩小、基本宽度 75%
-                                      手机上一张占 75%，能看到下一张露出一点 */
-  scroll-snap-align: center;       /* 对齐时以图片中心为准 */
-}
-
-/* 链接：作为标题的定位基准 */
-.carousel__slide a {
-  position: relative;              /* 父元素 relative，里面的标题 absolute */
-  display: block;
-  height: 100%;
-  background: #2b2620;             /* 图片还没载入时显示的底色 */
-}
-
-.carousel__slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;               /* 图片填满框，多出来的裁掉，不会变形 */
-  filter: sepia(0.2) saturate(0.85); /* 轻微泛黄 + 降低饱和度：旧照片感 */
-}
-
-/* 【图片上的标题】 */
-.carousel__caption {
-  position: absolute;              /* 以父元素 <a> 为基准 */
-  top: 0; right: 0; bottom: 0; left: 0; /* 四边都是 0 → 铺满整个图片 */
-  display: flex;                   /* 用 Flexbox 让文字置中 */
-  align-items: center;             /* 垂直置中 */
-  justify-content: center;         /* 水平置中 */
-  padding: 1rem;
-  font-family: var(--heading);
-  font-size: 1.6rem;
-  font-style: italic;
-  text-align: center;
-  color: #efe7d6;                  /* 遮罩永远是深色，所以字永远用浅色，不跟主题变 */
-  background: rgba(26, 23, 20, 0.5); /* 50% 透明的深色遮罩，让字在任何图片上都看得清 */
-  transition: background 0.3s;
-}
-
-/* 滑鼠移上去：遮罩变淡，图片变亮 */
-.carousel__slide a:hover .carousel__caption {
-  background: rgba(26, 23, 20, 0.2);
-}
-
-/* 左右按钮的容器 */
-.carousel__controls {
-  display: flex;
-  justify-content: center;         /* 按钮置中 */
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-
-/* =====================================================================
-   7. 背景唱片
-   ===================================================================== */
-
-/* 整层：横跨全屏，放在标题和轮播后面 */
-.vinyl-bg {
-  position: absolute;              /* 以 .carousel 为基准 */
-  top: 0;
-  bottom: 0;                       /* 上下贴齐 → 高度 = 整个轮播区块 */
-  left: 50%;                       /* 左边移到中间 */
-  width: 100vw;
-  transform: translateX(-50%);     /* 再往左移自己宽度的一半 → 刚好置中
-                                      （绝对定位元素置中的经典技巧） */
-  z-index: -1;                     /* 放到区块内容后面 */
-  overflow: hidden;                /* 超出这一层的唱片裁掉 */
-  pointer-events: none;            /* 滑鼠点击穿透这一层，不挡住后面 */
-}
-
-/* 一张唱片（封套 + 唱片） */
-.vinyl {
-  position: absolute;              /* 位置由下面 .vinyl--1 等分别设定 */
-  width: clamp(110px, 13vw, 200px);
-  aspect-ratio: 1;                 /* 宽高比 1:1，永远是正方形 */
-  opacity: 0.3;                    /* 只有 30% 不透明，暗暗的，当背景 */
-  filter: saturate(0.7) brightness(0.8); /* 再降低饱和度和亮度 */
-}
-
-/* 封套图片 */
-.vinyl img {
-  position: relative;              /* 要设 position，z-index 才有效 */
-  z-index: 1;                      /* 封套在唱片上面 */
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); /* 阴影：右 0、下 10px、模糊 30px */
-}
-
-/* the disc itself, no image needed. product cards use it too */
-/* 【唱片本体】完全用 CSS 画，不需要图片。下方的商品卡片也借用这一段 */
+/* 【唱片本体】完全用 CSS 画，不需要图片。
+   这里的位置是给主页背景唱片用的默认值；
+   商品卡片会用 .record-card__disc 覆盖位置和大小 */
 .vinyl__disc {
   position: absolute;
   top: 4%;
-  left: 42%;                       /* 往右偏 → 从封套右边滑出一半 */
-  width: 92%;                      /* 比封套小一点 */
-  aspect-ratio: 1;
-  border-radius: 50%;              /* 圆形 */
-  /* repeating-radial-gradient：从中心往外一圈一圈重复的渐变
-     #111 占 0～1px，#1e1e1e 占 1～3px，不断重复 → 唱片的细纹路 */
+  left: 42%;                        /* 往右偏 → 从封套右边滑出一半 */
+  width: 92%;
+  aspect-ratio: 1;                  /* 正方形 */
+  border-radius: 50%;               /* 圆形 */
+  /* 从中心往外一圈圈重复的渐变 → 唱片的细纹路
+     #111 占 0～1px、#1e1e1e 占 1～3px，不断重复 */
   background: repeating-radial-gradient(circle, #111 0 1px, #1e1e1e 1px 3px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-  animation: spin 14s linear infinite; /* 播放 spin 动画：14 秒一圈、等速、无限重复 */
+  animation: spin 14s linear infinite; /* 14 秒一圈、等速、无限重复 */
 }
 
-/* centre label */
-/* 【中间的标签】
-   四边各往内缩 34%，剩下中间的小圆就是标签。
-   background 可以叠多层，用逗号隔开，前面的在上面：
-     1. radial-gradient：中心 9% 黑色、外面透明 → 中心孔
-     2. linear-gradient：标签底色 + 一条深色横纹（转动时看得到横纹在转）
-   var(--label, #d9a520)：逗号后是默认值，没设定 --label 时用芥末黄 */
+/* 【中间标签】
+   四边往内缩 34%，剩下中间小圆。
+   两层背景（前面的在上面）：
+     1. radial-gradient → 中心孔
+     2. linear-gradient → 标签底色 + 一条深色横纹（转动时看得到）
+   var(--label, #d9a520)：没设定 --label 时用芥末黄 */
 .vinyl__disc::before {
   content: "";
   position: absolute;
@@ -468,102 +306,29 @@ main {
     linear-gradient(var(--label, #d9a520) 0 62%, rgba(0,0,0,.3) 62% 72%, var(--label, #d9a520) 72%);
 }
 
-/* shine */
-/* 【反光】
-   conic-gradient = 锥形渐变，像时钟指针一样绕中心转一圈变化颜色。
-   在两个角度加淡淡的白光，模仿塑料唱片的光泽。
-   inset: 0 = top/right/bottom/left 都是 0 的简写 */
+/* 【反光】conic-gradient 锥形渐变：绕中心转一圈变化，
+   在两个角度加淡白光，模仿塑料光泽 */
 .vinyl__disc::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 0;                         /* top/right/bottom/left 都是 0 */
   border-radius: 50%;
   background: conic-gradient(transparent 0 8%, rgba(255,255,255,.1) 14%, transparent 20% 58%, rgba(255,255,255,.1) 64%, transparent 70%);
 }
 
-/* 【每张唱片的标签颜色】
-   在每张唱片上设定不同的 --label，上面的 ::before 读到的颜色就不同。
-   变量可以在任何选择器里重新设定，不只是 :root */
-.vinyl--1 .vinyl__disc  { --label: #b5452f; } /* 铁锈红 */
-.vinyl--2 .vinyl__disc  { --label: #d9a520; } /* 芥末黄 */
-.vinyl--3 .vinyl__disc  { --label: #3f6b5a; } /* 褪色绿 */
-.vinyl--4 .vinyl__disc  { --label: #efe7d6; } /* 米白 */
-.vinyl--5 .vinyl__disc  { --label: #6b4a8a; } /* 褪色紫 */
-.vinyl--6 .vinyl__disc  { --label: #2f5d7a; } /* 褪色蓝 */
-.vinyl--7 .vinyl__disc  { --label: #8a3b52; } /* 酒红 */
-.vinyl--8 .vinyl__disc  { --label: #7a8a3b; } /* 橄榄绿 */
-.vinyl--9 .vinyl__disc  { --label: #c77d3a; } /* 焦橙 */
-.vinyl--10 .vinyl__disc { --label: #4a6fa5; } /* 牛仔蓝 */
-
-/* 【每张唱片的位置和角度】
-   top/bottom/left/right 用百分比 → 屏幕大小改变时按比例移动
-   rotate() 让每张歪斜不同角度，看起来比较随意 */
-.vinyl--1  { top: 2%;    left: 3%;    transform: rotate(-8deg); }
-.vinyl--2  { top: 4%;    right: 9%;   transform: rotate(7deg); }
-.vinyl--3  { bottom: 3%; left: 8%;    transform: rotate(5deg); }
-.vinyl--4  { bottom: 0;  right: 14%;  transform: rotate(-6deg); }
-.vinyl--5  { top: 6%;    left: 20%;   transform: rotate(4deg); }
-.vinyl--6  { top: 10%;   right: 24%;  transform: rotate(-9deg); width: 9vw; } /* 小一点：远近感 */
-.vinyl--7  { bottom: 6%; left: 26%;   transform: rotate(-3deg); width: 9vw; }
-.vinyl--8  { bottom: 8%; right: 28%;  transform: rotate(8deg);  width: 9vw; }
-.vinyl--9  { top: 8%;    right: 40%;  transform: rotate(8deg); }
-.vinyl--10 { bottom: 3%; left: 42%;   transform: rotate(8deg); }
-
-/* phones only get the first two, more looks messy */
-/* 【手机优先 mobile-first】
-   先在手机上把第 3～10 张全部隐藏，
-   再在下面的 @media 里，屏幕越宽打开越多张 */
-.vinyl--3, .vinyl--4, .vinyl--5, .vinyl--6,
-.vinyl--7, .vinyl--8, .vinyl--9, .vinyl--10 {
-  display: none;
-}
-
-/* 【动画定义】
-   @keyframes 定义动画过程。只写了终点 to：转到 360 度。
-   起点没写，就从元素目前的状态（0 度）开始 */
+/* 【旋转动画】只写终点：转到 360 度，起点默认 0 度 */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
 
 /* =====================================================================
-   8. About 区块
-   ===================================================================== */
-
-.features {
-  margin-bottom: 4rem;
-}
-
-/* 三格介绍 */
-.features__list {
-  display: grid;                   /* CSS Grid：二维网格排版 */
-  grid-template-columns: 1fr;      /* 手机：1 列。fr = 剩余空间的一份 */
-  gap: 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.feature {
-  background: var(--surface);
-  border-top: 2px solid var(--mustard); /* 每格顶部一条黄线 */
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.feature p {
-  margin: 0;
-  color: var(--muted);             /* 说明文字用淡一点的颜色 */
-}
-
-
-/* =====================================================================
-   9. 商品陈列（Staff Picks、Turntables）
+   7. 商品陈列（主页的 Staff Picks、Turntables，Shop 页也可以用）
    ===================================================================== */
 
 /* 【比 main 宽的区块】
-   min(a, b) 取比较小的那个：大屏幕 1440px，小屏幕“屏幕宽 - 2rem”。
-   margin-left 和轮播同样原理：往左移，让变宽的区块保持置中 */
+   min(a, b) 取比较小的：大屏 1440px，小屏“屏幕宽 - 2rem”。
+   margin-left 往左移，让变宽的区块保持置中 */
 .shelf {
   width: min(1440px, calc(100vw - 2rem));
   margin-left: calc(50% - min(1440px, calc(100vw - 2rem)) / 2);
@@ -573,8 +338,8 @@ main {
 /* 标题在左、View all 在右 */
 .shelf__header {
   display: flex;
-  justify-content: space-between;  /* 第一个贴最左、最后一个贴最右 */
-  align-items: baseline;           /* 两个字体大小不同，让文字底线对齐 */
+  justify-content: space-between;   /* 第一个贴左、最后一个贴右 */
+  align-items: baseline;            /* 字体大小不同，让文字底线对齐 */
   margin-bottom: 1.5rem;
 }
 
@@ -595,8 +360,8 @@ main {
 /* 唱片网格：手机 2 列（平板 3 列、桌机 5 列，见下方 @media） */
 .record-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* repeat(2, 1fr) = 1fr 1fr，平均两列 */
-  gap: 2.5rem 1.5rem;              /* 行间距 2.5rem、列间距 1.5rem */
+  grid-template-columns: repeat(2, 1fr); /* repeat(2, 1fr) = 平均两列 */
+  gap: 2.5rem 1.5rem;               /* 行距 2.5rem、列距 1.5rem */
 }
 
 /* 唱盘网格：手机 1 列（平板以上 3 列） */
@@ -606,17 +371,16 @@ main {
   gap: 2.5rem 1.5rem;
 }
 
-/* 卡片里的链接：去掉浏览器默认的蓝色/紫色和下划线 */
+/* 卡片链接：去掉浏览器默认的蓝紫色和下划线 */
 .record-card__link {
   display: block;
   color: var(--text);
   text-decoration: none;
 }
 
-/* 【封套 + 唱片的外框】
-   比例 100:84 刚好放得下“84% 宽的封套 + 露出来的唱片” */
+/* 【封套 + 唱片的外框】比例 100:84 刚好放得下封套和露出的唱片 */
 .record-card__art {
-  position: relative;              /* 封套和唱片以这里为基准 */
+  position: relative;               /* 封套和唱片以这里为基准 */
   aspect-ratio: 100 / 84;
   margin-bottom: 1rem;
 }
@@ -626,17 +390,17 @@ main {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;                      /* 在唱片上面 */
+  z-index: 1;                       /* 在唱片上面 */
   width: 84%;
-  aspect-ratio: 1;                 /* 正方形 */
+  aspect-ratio: 1;                  /* 正方形 */
   object-fit: cover;
-  background: var(--surface);      /* 图片没载入时的底色 */
-  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.45); /* 阴影往右，像唱片从后面滑出 */
+  background: var(--surface);       /* 图片没载入时的底色 */
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.45); /* 阴影往右 */
 }
 
-/* 【借用背景唱片的样式】
-   HTML 里唱片同时有 vinyl__disc 和 record-card__disc 两个 class。
-   纹路、标签、反光沿用 .vinyl__disc，这里只改位置和大小，
+/* 【卡片里的唱片】
+   HTML 里同时有 vinyl__disc 和 record-card__disc 两个 class，
+   纹路、标签、反光沿用上面的 .vinyl__disc，这里只改位置大小。
    animation: none → 平常不转 */
 .record-card__disc {
   top: 2.4%;
@@ -645,16 +409,14 @@ main {
   animation: none;
 }
 
-/* only spins when you hover */
-/* 滑鼠悬停或键盘选中卡片时，唱片 3 秒一圈转起来 */
+/* 滑鼠悬停或键盘选中时，唱片 3 秒一圈转起来 */
 .record-card__link:hover .record-card__disc,
 .record-card__link:focus-visible .record-card__disc {
   animation: spin 3s linear infinite;
 }
 
-/* 【每张卡片的标签颜色】
-   :nth-child(1) = 父元素里的第 1 个子元素。
-   不用在 HTML 加额外 class，就能分别设定颜色 */
+/* 每张卡片的标签颜色。
+   :nth-child(1) = 父元素里的第 1 个子元素，不用在 HTML 加 class */
 .record-card:nth-child(1) .record-card__disc  { --label: #c77d3a; }
 .record-card:nth-child(2) .record-card__disc  { --label: #b5452f; }
 .record-card:nth-child(3) .record-card__disc  { --label: #4a6fa5; }
@@ -666,10 +428,9 @@ main {
 .record-card:nth-child(9) .record-card__disc  { --label: #d9a520; }
 .record-card:nth-child(10) .record-card__disc { --label: #7a8a3b; }
 
-/* 【唱盘照片的框】
-   overflow: hidden → 照片放大时，超出框的部分被裁掉 */
+/* 【唱盘照片的框】overflow: hidden → 照片放大时超出部分被裁掉 */
 .record-card__photo-frame {
-  aspect-ratio: 4 / 3;             /* 横向 4:3 */
+  aspect-ratio: 4 / 3;              /* 横向 4:3 */
   margin-bottom: 1rem;
   overflow: hidden;
   background: var(--surface);
@@ -679,7 +440,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s;      /* 放大时 0.3 秒渐变 */
+  transition: transform 0.3s;       /* 放大时渐变 */
 }
 
 /* 滑鼠移上去：照片放大到 105%，像镜头拉近 */
@@ -687,11 +448,11 @@ main {
   transform: scale(1.05);
 }
 
-/* 商品名称：Artist: Album – Vinyl LP */
+/* 商品名称 */
 .record-card__title {
-  font-family: var(--body);        /* 用内文字体，不用标题的衬线体 */
+  font-family: var(--body);         /* 用内文字体 */
   font-size: 0.9rem;
-  font-weight: 400;                /* 一般粗细 */
+  font-weight: 400;
   line-height: 1.5;
   margin-bottom: 0.25rem;
 }
@@ -700,12 +461,12 @@ main {
   text-decoration: underline;
 }
 
-/* 年代 · 品相：打字机字体的小字 */
+/* 年代 · 品相：打字机小字 */
 .record-card__meta {
   font-family: var(--mono);
   font-size: 0.75rem;
-  text-transform: uppercase;       /* 全部变大写 */
-  letter-spacing: 0.08em;          /* 字距加宽一点 */
+  text-transform: uppercase;        /* 全部大写 */
+  letter-spacing: 0.08em;           /* 字距加宽 */
   color: var(--muted);
   margin-bottom: 0.25rem;
 }
@@ -715,10 +476,8 @@ main {
   font-weight: bold;
 }
 
-/* the .00 */
-/* 【价格的小数】
-   em = 相对于父元素的字体大小，0.65em = 价格字体的 65%
-   vertical-align: super = 往上提，像数学的上标 */
+/* 【价格的 .00】
+   0.65em = 价格字体的 65%；vertical-align: super = 往上提，像上标 */
 .record-card__cents {
   font-size: 0.65em;
   vertical-align: super;
@@ -726,51 +485,37 @@ main {
 
 
 /* =====================================================================
-   10. 页尾
+   8. 页尾（每一页都一样）
    ===================================================================== */
 
 .site-footer {
   padding: 2.5rem 1rem;
-  font-family: var(--mono);
+  font-family: var(--mono);         /* 打字机字体 */
   font-size: 0.85rem;
   text-align: center;
   color: var(--muted);
-  border-top: 1px solid var(--text); /* 顶部一条线和内容分开 */
+  border-top: 1px solid var(--text);/* 顶部一条线 */
 }
 
 
 /* =====================================================================
-   11. 响应式：平板（600px 以上）
-   min-width: 600px = 屏幕宽度“至少” 600px 时才套用。
-   手机优先：基本规则给手机，屏幕越宽，叠加的规则越多
+   9. 响应式：平板（600px 以上）
+   min-width: 600px = 屏幕宽度至少 600px 时才套用
    ===================================================================== */
 @media (min-width: 600px) {
-  /* 三种网格都变成 3 列 */
-  .features__list,
+  /* 唱片和唱盘网格都变成 3 列 */
   .record-grid,
   .gear-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  /* 轮播一张占 40%，大约看到 2.5 张 */
-  .carousel__slide {
-    flex-basis: 40%;
-  }
-
-  /* 背景多显示第 3、4 张（共 4 张） */
-  .vinyl--3,
-  .vinyl--4 {
-    display: block;
-  }
 }
 
 
 /* =====================================================================
-   12. 响应式：桌机（1024px 以上）
-   桌机同时套用平板和桌机的规则；后写的会覆盖前面同样的属性
+   10. 响应式：桌机（1024px 以上）
    ===================================================================== */
 @media (min-width: 1024px) {
-  /* 导航栏变成一行，不再换行 */
+  /* 导航栏变成一行，不换行 */
   .site-header__inner {
     flex-wrap: nowrap;
     padding: 0.5rem 2.5rem;
@@ -780,7 +525,7 @@ main {
   .logo {
     padding-right: 1.5rem;
     border-right: 2px solid var(--text);
-    line-height: 1.1;              /* 让竖线不会太长 */
+    line-height: 1.1;               /* 让竖线不要太长 */
   }
 
   /* 导航回到店名后面，不再单独一行 */
@@ -793,35 +538,17 @@ main {
   .record-grid {
     grid-template-columns: repeat(5, 1fr);
   }
-
-  /* 轮播一张占 26%，大约看到 4 张 */
-  .carousel__slide {
-    flex-basis: 26%;
-  }
-
-  /* 背景显示全部 10 张 */
-  .vinyl--5, .vinyl--6, .vinyl--7,
-  .vinyl--8, .vinyl--9, .vinyl--10 {
-    display: block;
-  }
 }
 
 
 /* =====================================================================
-   13. 减少动画（无障碍）
-   有些人看到动画会头晕，会在系统里开启“减少动态效果”。
-   prefers-reduced-motion: reduce 侦测到这个设定时，关掉所有动画。
-   !important = 强制最高优先级，覆盖前面所有的 animation 和 transition
+   11. 减少动画（无障碍）
+   系统开启“减少动态效果”时，关掉全站所有动画和渐变。
+   !important 强制最高优先级，覆盖其他文件的设定
    ===================================================================== */
-/* for people who turned off animations */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
-  }
-
-  /* 轮播的按钮滚动也不要平滑动画 */
-  .carousel__track {
-    scroll-behavior: auto;
   }
 }
