@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <title>Product Details | Rewind Vault</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/theme.js"></script>
+        <script src="radio-products.js" defer></script>
+    </head>
+    <body class="vinyl-product">
+        <a class="skip-link" href="#product-page">Skip to main content</a>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <a class="logo" href="index.html">Rewind Vault</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="radio_page.html#shop" aria-current="location">Shop</a></li>
+                        <li><span class="header-link" aria-disabled="true">Reviews</span></li>
+                        <li><span class="header-link" aria-disabled="true">About</span></li>
+                        <li><span class="header-link" aria-disabled="true">Team</span></li>
+                    </ul>
+                </nav>
+                <div class="site-header__actions">
+                    <a class="header-link" href="login.html">Sign in</a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="vinyl-product__main" id="product-page">
+            <a class="vinyl-product__back" href="radio_page.html#shop">&larr; Back to shop</a>
+            <article class="vinyl-product__layout" aria-labelledby="product-title" hidden>
+                <div class="vinyl-product__cover">
+                    <img alt="">
+                </div>
+                <div class="vinyl-product__info">
+                    <h1 id="product-title"></h1>
+                    <p class="vinyl-product__price"><data></data></p>
+                    <p id="product-description"></p>
+                    <div class="product-purchase">
+                        <div class="product-quantity" role="group" aria-label="Quantity">
+                            <button class="quantity-minus" type="button" aria-label="Decrease quantity" disabled>&minus;</button>
+                            <output class="quantity-value" aria-label="Selected quantity">1</output>
+                            <button class="quantity-plus" type="button" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button class="vinyl-product__add" type="button">Add to cart</button>
+                    </div>
+                    <p class="vinyl-product__status" role="status"></p>
+                </div>
+            </article>
+            <h1 class="product-not-found" hidden>Product not found</h1>
+            <noscript><p>Enable JavaScript to view this product.</p></noscript>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+        </footer>
+    </body>
+</html>

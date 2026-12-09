@@ -1,5 +1,5 @@
 // theme.js - Dark / light theme switch for every page.
-// Dark is the default. The user's choice is saved in localStorage
+// Pages can choose their default theme. The user's choice is saved in localStorage
 // under the key "theme" (value "light" or "dark"), so it stays the
 // same across pages and visits.
 // This file is loaded in <head> so the theme is set before the page
@@ -31,8 +31,10 @@ function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
 }
 
-// 1. Apply straight away: saved choice, or dark by default
-applyTheme(getSavedTheme() === "light" ? "light" : "dark");
+// 1. Apply straight away: saved choice, or the page's default
+const savedTheme = getSavedTheme();
+const defaultTheme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : defaultTheme);
 
 // 2. Once the page has loaded, connect the toggle button
 document.addEventListener("DOMContentLoaded", function () {

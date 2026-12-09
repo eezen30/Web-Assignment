@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <title>Rewind Vault</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="js/theme.js"></script>
+        <script src="radio-products.js" defer></script>
+    </head>
+    <body id="home">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <a class="logo" href="index.html">Rewind Vault</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#shop" aria-current="page">Shop</a></li>
+                        <li><span class="header-link" aria-disabled="true">Reviews</span></li>
+                        <li><span class="header-link" aria-disabled="true">About</span></li>
+                        <li><span class="header-link" aria-disabled="true">Team</span></li>
+                    </ul>
+                </nav>
+                <div class="site-header__actions">
+                    <a class="header-link" href="login.html">Sign in</a>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section class="shelf" id="shop" aria-labelledby="shop-heading">
+                <div class="shelf__header">
+                    <h1 class="shelf__title" id="shop-heading">Radios In Our Store</h1>
+                </div>
+                <p>Explore vintage radio with us.</p>
+                <div class="gear-grid" id="radio-grid">
+                    <template id="radio-card-template">
+                        <article class="record-card">
+                            <a class="record-card__link">
+                                <div class="record-card__photo-frame">
+                                    <img class="record-card__photo" alt="" loading="lazy">
+                                </div>
+                                <h2 class="record-card__title"></h2>
+                                <p class="record-card__price"></p>
+                            </a>
+                        </article>
+                    </template>
+                </div>
+                <noscript><p>Enable JavaScript to view the radio catalog.</p></noscript>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+        </footer>
+    </body>
+</html>
+
