@@ -1,0 +1,281 @@
+/* Rewind Vault - home.css
+   【主页专用样式】只有 index.html 载入：
+   弧形轮播、背景唱片的摆放、About 区块。
+   ⚠️ 一定要在 style.css 后面载入：
+      这里用到 style.css 的变量，背景唱片也借用 style.css 的 .vinyl__disc */
+
+
+/* =====================================================================
+   1. 弧形轮播
+   ===================================================================== */
+
+.carousel {
+  position: relative;               /* 让里面 absolute 的背景唱片以这里为基准 */
+  isolation: isolate;               /* 建立独立图层：背景唱片的 z-index: -1
+                                       只排在这个区块后面，不会掉到页面背景后面 */
+  padding: 1.5rem 0 2.5rem;
+  margin-bottom: 5rem;
+}
+
+/* 【轮播窗口】
+   1. 突破 main 的 1200px，横跨全屏：
+      width: 100vw → 宽度 = 整个屏幕
+      margin-left: calc(50% - 50vw) → 往左移，对齐屏幕最左边
+   2. 弧形遮罩 mask-image：模板不透明处显示、透明处隐藏。
+      SVG 路径 M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z：
+        M0 0         从左上角开始
+        Q50 22 100 0 曲线画到右上角，中间凹到 22%
+        V100         往下到右下角
+        Q50 78 0 100 曲线画回左下角，中间凸到 78%
+        Z            封闭形状
+      22 和 78 越靠近 50，弧度越大
+   3. -webkit- 是浏览器前缀，给部分旧版浏览器用，所以写两次 */
+.carousel__window {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q50 22 100 0 V100 Q50 78 0 100 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;     /* 模板拉伸到和元素一样大 */
+  mask-size: 100% 100%;
+}
+
+/* 【轨道】一排可以横向滑动的图片 */
+.carousel__track {
+  display: flex;                    /* 排成一行 */
+  gap: 1rem;
+  height: clamp(260px, 38vw, 460px);/* 高度随屏幕变，介于 260～460px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;                 /* 超出部分可以横向滚动 */
+  scroll-snap-type: x mandatory;    /* 滚动停下时一定对齐到某一张 */
+  scroll-behavior: smooth;          /* JS 控制滚动时平滑移动 */
+  scrollbar-width: none;            /* 隐藏滚动条（Firefox） */
+}
+
+/* 隐藏滚动条（Chrome、Edge） */
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* 每一张 */
+.carousel__slide {
+  flex: 0 0 75%;                    /* 不放大、不缩小、宽度 75%（手机） */
+  scroll-snap-align: center;        /* 以图片中心对齐 */
+}
+
+/* 链接：作为标题的定位基准 */
+.carousel__slide a {
+  position: relative;               /* 父元素 relative，里面标题 absolute */
+  display: block;
+  height: 100%;
+  background: #2b2620;              /* 图片还没载入时的底色 */
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                /* 填满框，多余裁掉，不变形 */
+  filter: sepia(0.2) saturate(0.85);/* 轻微泛黄、降饱和：旧照片感 */
+}
+
+/* 【图片上的标题】 */
+.carousel__caption {
+  position: absolute;               /* 以父元素 <a> 为基准 */
+  top: 0; right: 0; bottom: 0; left: 0; /* 铺满整张图片 */
+  display: flex;
+  align-items: center;              /* 文字垂直置中 */
+  justify-content: center;          /* 文字水平置中 */
+  padding: 1rem;
+  font-family: var(--heading);
+  font-size: 1.6rem;
+  font-style: italic;
+  text-align: center;
+  color: #efe7d6;                   /* 遮罩永远是深色，字永远用浅色 */
+  background: rgba(26, 23, 20, 0.5);/* 50% 透明深色遮罩，让字看得清 */
+  transition: background 0.3s;
+}
+
+/* 滑鼠移上去：遮罩变淡，图片变亮 */
+.carousel__slide a:hover .carousel__caption {
+  background: rgba(26, 23, 20, 0.2);
+}
+
+/* 左右按钮的容器 */
+.carousel__controls {
+  display: flex;
+  justify-content: center;          /* 按钮置中 */
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* 【圆形箭头按钮】外观和主题切换按钮一样，只是比较大 */
+.carousel__btn {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.3rem;                /* 箭头符号大一点 */
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 50%;               /* 正圆形 */
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.carousel__btn:hover {
+  background: var(--mustard);
+  border-color: var(--mustard);
+  color: var(--on-mustard);
+}
+
+
+/* =====================================================================
+   2. 背景唱片的摆放
+   唱片本身（纹路、标签、反光、旋转）在 style.css 的 .vinyl__disc，
+   这里只负责：整层的位置、封套、每张的颜色/位置/数量
+   ===================================================================== */
+
+/* 整层：横跨全屏，放在标题和轮播后面 */
+.vinyl-bg {
+  position: absolute;               /* 以 .carousel 为基准 */
+  top: 0;
+  bottom: 0;                        /* 高度 = 整个轮播区块 */
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);      /* left 50% + 往左移自己一半 = 置中 */
+  z-index: -1;                      /* 放在内容后面 */
+  overflow: hidden;                 /* 超出这一层的裁掉 */
+  pointer-events: none;             /* 滑鼠点击穿透这一层 */
+}
+
+/* 一张唱片（封套 + 唱片） */
+.vinyl {
+  position: absolute;               /* 位置由 .vinyl--1 等分别设定 */
+  width: clamp(110px, 13vw, 200px);
+  aspect-ratio: 1;                  /* 正方形 */
+  opacity: 0.3;                     /* 30% 不透明，暗暗的当背景 */
+  filter: saturate(0.7) brightness(0.8);
+}
+
+/* 封套图片 */
+.vinyl img {
+  position: relative;               /* 设了 position，z-index 才有效 */
+  z-index: 1;                       /* 封套在唱片上面 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* 每张唱片的标签颜色：设定不同的 --label，
+   style.css 里 .vinyl__disc::before 就读到不同颜色 */
+.vinyl--1 .vinyl__disc  { --label: #b5452f; } /* 铁锈红 */
+.vinyl--2 .vinyl__disc  { --label: #d9a520; } /* 芥末黄 */
+.vinyl--3 .vinyl__disc  { --label: #3f6b5a; } /* 褪色绿 */
+.vinyl--4 .vinyl__disc  { --label: #efe7d6; } /* 米白 */
+.vinyl--5 .vinyl__disc  { --label: #6b4a8a; } /* 褪色紫 */
+.vinyl--6 .vinyl__disc  { --label: #2f5d7a; } /* 褪色蓝 */
+.vinyl--7 .vinyl__disc  { --label: #8a3b52; } /* 酒红 */
+.vinyl--8 .vinyl__disc  { --label: #7a8a3b; } /* 橄榄绿 */
+.vinyl--9 .vinyl__disc  { --label: #c77d3a; } /* 焦橙 */
+.vinyl--10 .vinyl__disc { --label: #4a6fa5; } /* 牛仔蓝 */
+
+/* 每张唱片的位置和角度：百分比让位置跟屏幕比例走 */
+.vinyl--1  { top: 2%;    left: 3%;    transform: rotate(-8deg); }
+.vinyl--2  { top: 4%;    right: 9%;   transform: rotate(7deg); }
+.vinyl--3  { bottom: 3%; left: 8%;    transform: rotate(5deg); }
+.vinyl--4  { bottom: 0;  right: 14%;  transform: rotate(-6deg); }
+.vinyl--5  { top: 6%;    left: 20%;   transform: rotate(4deg); }
+.vinyl--6  { top: 10%;   right: 24%;  transform: rotate(-9deg); width: 9vw; } /* 小一点：远近感 */
+.vinyl--7  { bottom: 6%; left: 26%;   transform: rotate(-3deg); width: 9vw; }
+.vinyl--8  { bottom: 8%; right: 28%;  transform: rotate(8deg);  width: 9vw; }
+.vinyl--9  { top: 8%;    right: 40%;  transform: rotate(8deg); }
+.vinyl--10 { bottom: 3%; left: 42%;   transform: rotate(8deg); }
+
+/* 【手机优先】手机只显示第 1、2 张，其他先隐藏，
+   下面的 @media 里屏幕越宽打开越多 */
+.vinyl--3, .vinyl--4, .vinyl--5, .vinyl--6,
+.vinyl--7, .vinyl--8, .vinyl--9, .vinyl--10 {
+  display: none;
+}
+
+
+/* =====================================================================
+   3. About 区块
+   ===================================================================== */
+
+.features {
+  margin-bottom: 4rem;
+}
+
+/* 三格介绍：CSS Grid */
+.features__list {
+  display: grid;
+  grid-template-columns: 1fr;       /* 手机 1 列。fr = 剩余空间的一份 */
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature {
+  background: var(--surface);
+  border-top: 2px solid var(--mustard); /* 顶部一条黄线 */
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);              /* 说明文字用淡色 */
+}
+
+
+/* =====================================================================
+   4. 响应式：平板（600px 以上）
+   ===================================================================== */
+@media (min-width: 600px) {
+  /* About 变成 3 列 */
+  .features__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 轮播一张占 40%，约看到 2.5 张 */
+  .carousel__slide {
+    flex-basis: 40%;
+  }
+
+  /* 背景多显示第 3、4 张（共 4 张） */
+  .vinyl--3,
+  .vinyl--4 {
+    display: block;
+  }
+}
+
+
+/* =====================================================================
+   5. 响应式：桌机（1024px 以上）
+   ===================================================================== */
+@media (min-width: 1024px) {
+  /* 轮播一张占 26%，约看到 4 张 */
+  .carousel__slide {
+    flex-basis: 26%;
+  }
+
+  /* 背景显示全部 10 张 */
+  .vinyl--5, .vinyl--6, .vinyl--7,
+  .vinyl--8, .vinyl--9, .vinyl--10 {
+    display: block;
+  }
+}
+
+
+/* =====================================================================
+   6. 减少动画（无障碍）
+   全站的动画已经在 style.css 关掉，这里只处理轮播的平滑滚动
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+}
