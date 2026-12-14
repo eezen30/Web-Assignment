@@ -1,0 +1,383 @@
+/* Default colours*/
+:root {
+  --bg: #eee7d6;
+  --body: #fbf7ed;
+  --text: #322719;
+  --muted: #655b4b;
+  --gold: #805b1e;
+  --rule: #c9b991;
+  --button: #432e18;
+  --on-button: #fff8e8;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dark mode colours */
+:root[data-theme="dark"] {
+  --bg: #242018;
+  --body: #30291f;
+  --text: #fff4dc;
+  --muted: #d3c5af;
+  --gold: #e4c175;
+  --rule: #827257;
+  --button: #e6c988;
+  --on-button: #2c2418;
+  color-scheme: dark;
+}
+
+/* Includes padding and border in the total element size */
+* {
+  box-sizing: border-box;
+}
+
+/* Sets the default appearance of the page */
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font: 1rem/1.55 var(--sans);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Highlights focused elements for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+
+header {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Controls the content width and centres it horizontally */
+.bar,
+main {
+  width: min(90%, 65rem);
+  margin-inline: auto;
+}
+
+/* Uses Flexbox to arrange navigation items horizontally */
+.bar,
+nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.bar {
+  padding-block: .75rem;
+}
+
+.bar a {
+  text-decoration: none;
+}
+
+/* Styles the website name and adds a dividing line */
+.bar > a {
+  font: bold 1.35rem var(--serif);
+  padding-right: 1.1rem;
+  border-right: 1px solid var(--rule);
+}
+
+nav,
+.actions {
+  font-size: .9rem;
+}
+
+/* Underlines the current page and hovered navigation links */
+.bar a:hover,
+nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: .35rem;
+}
+
+/* Pushes the action buttons to the right */
+.actions {
+  margin-left: auto;
+}
+
+/* Creates a circular theme toggle button */
+#theme-toggle {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+}
+
+/* Creates a two-column layout for the form and review list */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding-bottom: 4rem;
+}
+
+/* Makes the introduction span across both grid columns */
+.intro {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Applies the serif font to headings */
+h1,
+h2,
+legend {
+  font-family: var(--serif);
+}
+
+/* Adjusts the heading size based on the screen width */
+h1 {
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin: 0;
+  position: relative;
+  top: -25px;
+}
+
+h1 em {
+  color: var(--gold);
+}
+
+.intro p {
+  color: var(--muted);
+  margin-bottom: 0;
+  position: relative;
+  top: -15px;
+}
+
+/* Creates a partially visible vinyl record decoration */
+.record {
+  position: absolute;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  right: -5.5rem;
+  top: -0.01rem;
+  background-image: url("../images/vinyl.webp");
+  background-position: 57% 55%;
+  background-size: 142% 140%;
+  background-repeat: no-repeat;
+}
+
+/* Styles the review form and review display sections */
+main section {
+  min-width: 0;
+  background: var(--body);
+  border-top: 2px solid var(--rule);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+h2 {
+  font-size: 1.65rem;
+  font-weight: normal;
+  margin: 0 0 1.3rem;
+}
+
+/* Removes the default fieldset border and spacing */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend,
+label[for="review-text"] {
+  padding: 0;
+  font: 600 1rem var(--sans);
+}
+
+/* Arranges all rating stars in a horizontal row */
+.stars {
+  display: flex;
+  width: max-content;
+  margin: .55rem 0 .2rem;
+}
+
+/* Uses half-width labels to support half-star ratings */
+.stars label {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 1.35rem;
+  height: 2.75rem;
+  color: var(--muted);
+}
+
+/* The first rating option displays one full star */
+.stars label:first-child {
+  width: 2.7rem;
+}
+
+/* Controls the appearance of the star symbols */
+.stars span {
+  position: absolute;
+  left: 0;
+  width: 2.7rem;
+  text-align: center;
+  font: 2.55rem/2.75rem Arial,sans-serif;
+  pointer-events: none;
+  opacity: .48;
+}
+
+/* Displays the right half of the remaining stars */
+.stars label:nth-child(odd):not(:first-child) span {
+  left: -1.35rem;
+}
+
+/* Hides radio buttons while keeping them clickable */
+.stars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Highlights the selected star and all preceding stars */
+.stars label:has(:checked) span,
+.stars label:has(~ label :checked) span {
+  color: var(--gold);
+  opacity: 1;
+}
+
+/* Adds an outline when the rating receives keyboard focus */
+.stars:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#score,
+#character-count,
+#empty-message {
+  color: var(--muted);
+}
+
+#score,
+#character-count {
+  font-size: .875rem;
+}
+
+/* Styles the review input box and allows vertical resizing */
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  padding: .8rem;
+  resize: vertical;
+  background: var(--body);
+  color: var(--text);
+  border: 1px solid var(--muted);
+  font: inherit;
+  border-radius: .25rem;
+}
+
+/* Aligns the character count to the right */
+#character-count {
+  margin: .3rem 0 1.2rem;
+  text-align: right;
+}
+
+/* Styles the submit review button */
+button[type="submit"] {
+  background: var(--button);
+  color: var(--on-button);
+  border: 0;
+  border-radius: .25rem;
+  padding: .7rem 1.35rem;
+}
+
+button[type="submit"]:hover {
+  text-decoration: underline;
+}
+
+/* Removes the default bullet points from the review list */
+#review-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* Separates reviews and prevents long text from overflowing */
+#review-list li {
+  border-top: 1px solid var(--rule);
+  padding-block: .9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Removes unnecessary margins when elements are empty */
+#review-status:empty,
+#review-list:empty {
+  margin: 0;
+}
+
+/* Styles the website footer */
+footer {
+  background: #372411;
+  color: #fff5df;
+  padding: 1.25rem 5%;
+  text-align: center;
+  font-family: var(--serif);
+}
+
+/* Changes the layout to one column on smaller screens */
+@media (max-width: 52rem) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .record {
+    width: 9rem;
+    right: -6rem;
+  }
+}
+
+/* Adjusts navigation and layout for mobile devices */
+@media (max-width: 38rem) {
+  nav {
+    order: 1;
+    width: 100%;
+    gap: .85rem;
+  }
+
+  .bar {
+    gap: .65rem;
+  }
+
+  .record {
+    display: none;
+  }
+
+  .intro {
+    padding-block:10px;
+  }
+
+  .bar > a {
+    border: 0;
+    padding: 0;
+  }
+}
