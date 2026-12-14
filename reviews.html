@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | Rewind Vault</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reviews.css">
+
+    <script src="js/reviews.js" defer></script>
+</head>
+
+<body>
+    <header>
+      <div class="bar">
+        <a href="index.html">Rewind Vault</a>
+
+        <!-- Main navigation links -->
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="reviews.html" aria-current="page">Reviews</a>
+            <a href="about.html">About</a>
+            <a href="team.html">Team</a>
+        </nav>
+
+        <div class="actions">
+            <a href="cart.html">Cart</a>
+            <a href="login.html">Sign in</a>
+
+            <!-- Button for switching light and dark themes -->
+            <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content of the review page -->
+    <main id="main-content">
+        <div class="intro">
+
+            <!-- Decorative record design -->
+            <div class="record" aria-hidden="true"></div>
+
+            <h1>Customer <em>reviews.</em></h1>
+            <p>Tell us about your latest find at Rewind Vault.</p>
+        </div>
+
+        <section>
+            <h2>Write a review</h2>
+
+            <!-- Form for customers to submit their ratings and reviews -->
+            <form id="review-form">
+
+                <!-- Groups all rating options together -->
+                <fieldset>
+                    <legend>Your rating (required)</legend>
+
+                    <!-- The same name allows users to select only one rating -->
+                    <div class="stars">
+                        <label><input type="radio" name="rating" value="1" aria-label="1 star" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="1.5" aria-label="1.5 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="2" aria-label="2 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="2.5" aria-label="2.5 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="3" aria-label="3 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="3.5" aria-label="3.5 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="4" aria-label="4 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="4.5" aria-label="4.5 stars" required><span aria-hidden="true">★</span></label>
+                        <label><input type="radio" name="rating" value="5" aria-label="5 stars" required><span aria-hidden="true">★</span></label>
+                    </div>
+
+                    <!-- Displays the selected rating -->
+                    <output id="score">Choose a rating</output>
+                </fieldset>
+
+                <!-- Text area for customers to write their reviews -->
+                <p><label for="review-text">Your review (required)</label></p>
+                <textarea id="review-text" name="review" rows="5"
+                          aria-describedby="character-count" required></textarea>
+
+                <!-- Displays the number of characters entered -->
+                <p id="character-count">0 characters</p>
+
+                <!-- Submits the completed review form -->
+                <button type="submit">Submit Review</button>
+
+                <!-- Displays feedback after form submission -->
+                <p id="review-status" role="status"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Reviews from collectors</h2>
+
+            <!-- Displays a message when there are no reviews -->
+            <p id="empty-message">No reviews yet. Share your first impression of a record, player or radio.</p>
+
+            <!-- Stores the displayed reviews added by JavaScript -->
+            <ul id="review-list"></ul>
+        </section>
+    </main>
+
+    <!--Footer -->
+    <footer>
+        <p>Rewind Vault &middot; Kuala Lumpur, Malaysia</p>
+    </footer>
+</body>
+</html>
