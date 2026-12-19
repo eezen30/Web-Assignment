@@ -77,33 +77,3 @@ form.addEventListener("submit", event => {
     count.textContent = "0 characters";
     statusMessage.textContent = "Review saved.";
 });
-
-// Use the group's shared theme key across pages.
-const toggle = document.querySelector("#theme-toggle");
-
-// Apply the selected theme and update the button
-function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    toggle.setAttribute("aria-pressed", String(theme === "dark"));
-    toggle.textContent = theme === "dark" ? "☀" : "☾";
-}
-
-// Load the saved theme or use light mode by default
-try {
-    applyTheme(localStorage.getItem("theme") === "dark" ? "dark" : "light");
-} catch {
-    applyTheme("light");
-}
-
-// Switch between light and dark mode when clicked
-toggle.addEventListener("click", () => {
-    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(theme);
-
-    // Save the selected theme for other pages
-    try {
-        localStorage.setItem("theme", theme);
-    } catch {
-        // The current page can still change theme when storage is unavailable.
-    }
-});
