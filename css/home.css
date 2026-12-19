@@ -6,6 +6,20 @@
   margin-bottom: 5rem;
 }
 
+.page-title {
+  font-family: var(--heading);
+  font-size: 4rem;
+  margin-bottom: var(--space-xl);
+  color: var(--text);
+  text-align: center;
+}
+
+/* move the home heading down visually, without changing the layout around it */
+#page-heading {
+  position: relative;
+  top: 4rem;
+}
+
 .carousel__window{
   width: 100vw; /*whole screen*/
   margin-left: calc(50% - 50vw);

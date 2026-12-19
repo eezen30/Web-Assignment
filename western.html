@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Western Records | Rewind Vault</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html">Rewind Vault</a>
+
+            <!--right after the logo-->
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+
+            <!--far right -->
+            <div class="site-header__actions">
+                <!-- Cart (cart.js) -->
+                <a class="header-link" href="cart.html">Cart (<span id="cart-count"
+                        aria-live="polite">0</span>)</a><!--polite means dontbreak down user-->
+                <!-- Login (Login.js) -->
+                <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+                <!-- Dark / light (theme.js) -->
+                <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Switch to light mode">&#9728;</button>
+            </div><!-- aria label means only have icon no word-->
+        </div>
+    </header>
+
+    <main id="main-content">
+        <h1 class="page-title">Western Vinyl Collection</h1>
+
+        <section class="shelf">
+            <div class="record-grid">
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/bad.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/Bad.jpg" alt="Michael Jackson Bad album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Michael Jackson: Bad &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1980s &middot; Good</p>
+                    <p class="record-card__price">RM260<span class="record-card__cents">.00</span></p>
+                </article> <!--vinyl__disc control background and style-->
+                <!--record-card__dics control size and position-->
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/starboy.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/Starboy.jpg"
+                                alt="The Weeknd Starboy album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">The Weeknd: Starboy &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM189<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/graduation.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/KW-Graduation.jpg"
+                                alt="Kanye West Graduation album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Kanye West: Graduation &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/1989.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/TS1989.jpg" alt="Taylor Swift 1989 album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Taylor Swift: 1989 &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM219<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/evermore.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/TS-Evermore.jpg"
+                                alt="Taylor Swift evermore album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Taylor Swift: evermore &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM209<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/after-hours.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/TW-AfterHours.jpg"
+                                alt="The Weeknd After Hours album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">The Weeknd: After Hours &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/hit-me-hard-and-soft.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/hit-me-hard-and-soft.jpg"
+                                alt="Billie Eilish Hit Me Hard and Soft album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Billie Eilish: Hit Me Hard and Soft &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM229<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/sos.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/SOS.png" alt="SZA SOS album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">SZA: SOS &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/my-21st-century-blues.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/Raye.jpg"
+                                alt="RAYE My 21st Century Blues album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">RAYE: My 21st Century Blues &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM179<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/i-love-you-so.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/I-love-u-so.jpg"
+                                alt="The Walters I Love You So single cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">The Walters: I Love You So &ndash; 7&Prime; Single</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; Good</p>
+                    <p class="record-card__price">RM89<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/21.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/21.avif" alt="Adele 21 album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Adele: 21 &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM179<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/abbey-road.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/abbeyroad.avif"
+                                alt="The Beatles Abbey Road album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">The Beatles: Abbey Road &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1960s &middot; Good</p>
+                    <p class="record-card__price">RM189<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/dawn-fm.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/dawnfm.avif"
+                                alt="The Weeknd Dawn FM album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">The Weeknd: Dawn FM &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM219<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/definitely-maybe.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/definitelymaybe.avif"
+                                alt="Oasis Definitely Maybe album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Oasis: Definitely Maybe &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1990s &middot; Good</p>
+                    <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/happier-than-ever.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/happierthanever.avif"
+                                alt="Billie Eilish Happier Than Ever album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Billie Eilish: Happier Than Ever &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM229<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/igor.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/igor.avif"
+                                alt="Tyler the Creator IGOR album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Tyler, the Creator: IGOR &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM229<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/late-registration.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/lateregistration.avif"
+                                alt="Kanye West Late Registration album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Kanye West: Late Registration &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM209<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/take-care.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/takecare.avif"
+                                alt="Drake Take Care album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Drake: Take Care &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM219<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/thriller.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/thriller.avif"
+                                alt="Michael Jackson Thriller album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Michael Jackson: Thriller &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1980s &middot; Good</p>
+                    <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/the-black-parade.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/blackparade.avif"
+                                alt="My Chemical Romance The Black Parade album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">My Chemical Romance: The Black Parade &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+                </article>
+
+
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
+
+</body>
+
+</html>

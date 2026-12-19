@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chinese Records | Rewind Vault</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+
+    </style>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html">Rewind Vault</a>
+
+            <!--right after the logo-->
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+
+            <!--far right -->
+            <div class="site-header__actions">
+                <!-- Cart (cart.js) -->
+                <a class="header-link" href="cart.html">Cart (<span id="cart-count"
+                        aria-live="polite">0</span>)</a><!--polite means dontbreak down user-->
+                <!-- Login (Login.js) -->
+                <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+                <!-- Dark / light (theme.js) -->
+                <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Switch to light mode">&#9728;</button>
+            </div><!-- aria label means only have icon no word-->
+        </div>
+    </header>
+
+    <main id="main-content">
+        <h1 class="page-title">Turntables & Players</h1>
+
+        <section class="shelf">
+            <div class="gear-grid">
+
+                <!-- 1. Technics SL-1200 -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/technics-sl1200.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/technics-sl1200.jpg"
+                                alt="Technics SL-1200 direct-drive turntable" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Technics SL-1200 &ndash; Direct-Drive Turntable</h3>
+                    </a>
+                    <p class="record-card__meta">1980s &middot; Good</p>
+                    <p class="record-card__price">RM3,800<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 2. Audio-Technica AT-LP60X -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/at-lp60x.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/at-lp60x.jpg"
+                                alt="Audio-Technica AT-LP60X turntable" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Audio-Technica AT-LP60X &ndash; Automatic Turntable</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM799<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 3. Crosley Cruiser -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/crosley-cruiser.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/crosley-cruiser.jpg"
+                                alt="Crosley Cruiser portable record player" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Crosley Cruiser &ndash; Portable Record Player</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; Good</p>
+                    <p class="record-card__price">RM329<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 4. Sony Walkman -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/walkman-tps-l2.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/walkman.jpg"
+                                alt="Sony Walkman TPS-L2 cassette player" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Sony Walkman TPS-L2 &ndash; Cassette Player</h3>
+                    </a>
+                    <p class="record-card__meta">1970s &middot; Good</p>
+                    <p class="record-card__price">RM1,499<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 5. JVC RC-M90 -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/ipod-classic.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/jvc.jpeg"
+                                alt="Apple iPod Classic 7th generation" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Apple iPod Classic &ndash; 7th Generation</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM699<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 6. Sony Discman -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/discman-d50.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/discman.jpeg"
+                                alt="Sony Discman D-50 portable CD player" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Sony Discman D-50 &ndash; Portable CD Player</h3>
+                    </a>
+                    <p class="record-card__meta">1980s &middot; Good</p>
+                    <p class="record-card__price">RM899<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 7. Audio-Technica AT-LP120XUSB -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/at-lp120xusb.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/at-lp120x.jpeg"
+                                alt="Audio-Technica AT-LP120XUSB direct-drive turntable" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Audio-Technica AT-LP120XUSB &ndash; Direct-Drive Turntable</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM1,599<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 8. Victrola Navigator -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/victrola-navigator.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/victrola.jpeg"
+                                alt="Victrola Navigator wooden record player" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Victrola Navigator &ndash; 8-in-1 Record Player</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM899<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 9. Sony MiniDisc -->
+                <article class="record-card">
+                    <a class="record-card__link" href="players/minidisc-mz-r55.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/minidisc.jpeg"
+                                alt="Sony MiniDisc MZ-R55 portable player" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Sony MiniDisc MZ-R55 &ndash; Portable MiniDisc Player</h3>
+                    </a>
+                    <p class="record-card__meta">1990s &middot; Good</p>
+                    <p class="record-card__price">RM599<span class="record-card__cents">.00</span></p>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
+
+</body>
+
+</html>

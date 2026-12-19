@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chinese Records | Rewind Vault</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html">Rewind Vault</a>
+
+            <!--right after the logo-->
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+
+            <!--far right -->
+            <div class="site-header__actions">
+                <!-- Cart (cart.js) -->
+                <a class="header-link" href="cart.html">Cart (<span id="cart-count"
+                        aria-live="polite">0</span>)</a><!--polite means dontbreak down user-->
+                <!-- Login (Login.js) -->
+                <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+                <!-- Dark / light (theme.js) -->
+                <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Switch to light mode">&#9728;</button>
+            </div><!-- aria label means only have icon no word-->
+        </div>
+    </header>
+
+    <main id="main-content">
+        <h1 class="page-title">Chinese Vinyl Collection</h1>
+
+        <section class="shelf">
+            <div class="record-grid">
+
+                <!-- 1. Eason Chan - U87 -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/u87.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/u87.jpg" alt="Eason Chan U87 album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Eason Chan: U87 &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM329<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 2. Jay Chou - 8 Dimensions -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/8-dimensions.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/8dimension.jpg"
+                                alt="Jay Chou 8 Dimensions album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Jay Chou: 8 Dimensions &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 3. Free Soul -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/free-soul.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/Free-Soul.jpg" alt="Free Soul album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Li Ronghao: Free Soul &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">Mandarin &middot; Good</p>
+                    <p class="record-card__price">RM249<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 4. Wang Leehom - Heart Beat -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/heart-beat.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/heart-beat.jpg"
+                                alt="Wang Leehom Heart Beat album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Wang Leehom: Heart Beat &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; New</p>
+                    <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 5. Cheer Chen - Groupies -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/groupies.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/Groupies.jpg"
+                                alt="Cheer Chen Groupies album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Cheer Chen: Groupies &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; New</p>
+                    <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 6. Gareth.T - To Be Honest -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/to-be-honest.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/honest.jpeg" alt="Gareth T Honest cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Gareth.T: To Be Honest &ndash; New</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM129<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 7. Top Barry - Yi Ban Yi Ban -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/yi-ban-yi-ban.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/yibanyiban.jpeg"
+                                alt="Top Barry Yi Ban Yi Ban cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Top Barry: Half and Half (一半一半) &ndash; Single</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM119<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 8. Jay Chou - Fantasy -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/fantasy.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/fantasy.jpg" alt="Jay Chou Fantasy album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Jay Chou: Fantasy &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM289<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 9. Jay Chou - Yeh Hui-Mei -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/yeh-hui-mei.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/yehuimei.jpg"
+                                alt="Jay Chou Yeh Hui-Mei album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Jay Chou: Yeh Hui-Mei &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM279<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 10. JJ Lin - Second Heaven -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/second-heaven.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/secondheaven.jpeg"
+                                alt="JJ Lin Second Heaven album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">JJ Lin: Second Heaven &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM269<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 11. JJ Lin - She Says -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/she-says.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/shesays.jpeg" alt="JJ Lin She Says album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">JJ Lin: She Says &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM249<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 12. David Tao - Black Tangerine -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/black-tangerine.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/blacktangerine.jpeg"
+                                alt="David Tao Black Tangerine album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">David Tao: Black Tangerine &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM279<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 13. Eason Chan - Admit It -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/admit-it.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/admitit.jpeg"
+                                alt="Eason Chan Admit It album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Eason Chan: Admit It &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM299<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 14. Stefanie Sun - Start -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/start.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/start.jpeg"
+                                alt="Stefanie Sun Start album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Stefanie Sun: Start &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM229<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 15. Mayday - History of Tomorrow -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/history-of-tomorrow.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/historyoftomorrow.jpeg"
+                                alt="Mayday History of Tomorrow album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Mayday: History of Tomorrow &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 16. G.E.M. - Xposed -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/xposed.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/xposed.jpeg" alt="GEM Xposed album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">G.E.M.: Xposed &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM239<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 17. Faye Wong - Sky -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/sky.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/sky.jpg" alt="Faye Wong Sky album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Faye Wong: Sky &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1990s &middot; Good</p>
+                    <p class="record-card__price">RM319<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 18. Joker Xue - Gentleman -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/gentleman.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/gentleman.jpg" alt="Joker Xue Gentleman cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Joker Xue: Gentleman &ndash; EP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM199<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 19. Fish Leong - Courage -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/courage.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/courage.jpg"
+                                alt="Fish Leong Courage album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Fish Leong: Courage &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2000s &middot; Good</p>
+                    <p class="record-card__price">RM249<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 20. Khalil Fong - Dangerous World -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/dangerous-world.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/dangerousworld.jpeg"
+                                alt="Khalil Fong Dangerous World album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Khalil Fong: Dangerous World &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2010s &middot; New</p>
+                    <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 21. Khalil Fong - The Dreamer -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/the-dreamer.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/thedreamer.jpeg"
+                                alt="Khalil Fong The Dreamer album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Khalil Fong: The Dreamer &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">2020s &middot; New</p>
+                    <p class="record-card__price">RM289<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 22. David Tao - I'm OK -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/im-ok.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/imok.jpeg" alt="David Tao I'm OK album cover"
+                                loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">David Tao: I'm OK &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">1990s &middot; Good</p>
+                    <p class="record-card__price">RM299<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 23. Crowd Lu -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/heartbreakfast.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/crowdlu.jpeg"
+                                alt="Crowd Lu HeartBreakFast album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Crowd Lu: HeartBreakFast (傷心早餐店) &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">Mandarin &middot; New</p>
+                    <p class="record-card__price">RM259<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 24. Young Captain -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/young-captains-music-world.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/captain.jpeg"
+                                alt="Young Captain's Music World album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Young Captain: Young Captain's Music World &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">Mandarin &middot; New</p>
+                    <p class="record-card__price">RM289<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <!-- 25. Harlem Yu -->
+                <article class="record-card">
+                    <a class="record-card__link" href="vinyl/tidal-wave.html">
+                        <div class="record-card__art">
+                            <img class="record-card__sleeve" src="images/qingfeideyi.jpeg"
+                                alt="Harlem Yu Tidal Wave album cover" loading="lazy">
+                            <span class="vinyl__disc record-card__disc" aria-hidden="true"></span>
+                        </div>
+                        <h3 class="record-card__title">Harlem Yu: Tidal Wave (海嘯) &ndash; Vinyl LP</h3>
+                    </a>
+                    <p class="record-card__meta">Mandarin &middot; Good</p>
+                    <p class="record-card__price">RM269<span class="record-card__cents">.00</span></p>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
+
+</body>
+
+</html>

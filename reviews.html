@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,32 +7,40 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/reviews.css">
 
+    <script src="js/theme.js"></script>
     <script src="js/reviews.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </head>
 
 <body>
-    <header>
-      <div class="bar">
-        <a href="index.html">Rewind Vault</a>
+    <!-- ===== Header: logo | main links ........ cart, sign in, theme ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Rewind Vault</a>
 
-        <!-- Main navigation links -->
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="reviews.html" aria-current="page">Reviews</a>
-            <a href="about.html">About</a>
-            <a href="team.html">Team</a>
-        </nav>
+      <!--right after the logo-->
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="reviews.html" aria-current="page">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          
+        </ul>
+      </nav>
 
-        <div class="actions">
-            <a href="cart.html">Cart</a>
-            <a href="login.html">Sign in</a>
-
-            <!-- Button for switching light and dark themes -->
-            <button id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">☾</button>
-        </div>
-      </div>
-    </header>
+      <!--far right -->
+      <div class="site-header__actions">
+        <!-- Cart (cart.js) -->
+        <a class="header-link" href="cart.html">Cart (<span id="cart-count" aria-live="polite">0</span>)</a><!--polite means dontbreak down user-->
+        <!-- Login (Login.js) -->
+        <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+        <!-- Dark / light (theme.js) -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">&#9728;</button>
+      </div><!-- aria label means only have icon no word-->
+    </div>
+  </header>
 
     <!-- Main content of the review page -->
     <main id="main-content">
@@ -100,8 +108,8 @@
     </main>
 
     <!--Footer -->
-    <footer>
-        <p>Rewind Vault &middot; Kuala Lumpur, Malaysia</p>
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
     </footer>
 </body>
 </html>

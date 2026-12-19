@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--The external CSS stylesheet link for the registration page-->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/authentication_deco.css">
+
+     <!-- This js link is for changing the dark and light modes -->
+    <script src="js/theme.js"></script>
+
+    <title>Login</title>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Link to skip navigation and access to the main page-->
+    <a class="skip-link" href="#main_content">Skip to main content</a>
+
+     <!-- Shared website header and navigation -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <!-- Website logo linking to the logo "Rewind Vault" -->
+            <a class="logo" href="index.html">Rewind Vault</a>
+
+             <!-- Navigation links -->
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+
+            <!-- Cart, Sign In and Theme Button -->
+            <div class="site-header__actions">
+
+                <a class="header-link" href="cart.html">
+                    Cart (<span id="cart-count" aria-live="polite">0</span>)
+                </a>
+
+                <a class="header-link" id="auth-link" href="login.html">
+                    Sign in
+                </a>
+
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+                    &#9728;
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content of the login page -->
+    <main id="main_content">
+
+        <!-- Display content on the left side of the website -->
+        <div class="left_container">
+            <img src="images/authentication_image.jpg" alt="Album picture">
+        </div>
+
+        <!-- Display content on the right side of the website -->
+        <div class="right_container">
+
+            <h1>Welcome Back</h1>
+
+            <!-- Login form for users-->
+            <form id="login_page" novalidate>
+
+                <!-- Collect user email address -->
+                <div class="form_rows">
+                    <label for="email">Email:</label>
+
+                    <div class="input_container">
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                        <p class="error_display" id="email_error"></p>
+                    </div>
+                </div>
+
+                <!-- Collect user password -->
+                <div class="form_rows">
+                    <label for="password">Password:</label>
+
+                    <div class="input_container">
+
+                        <!-- Password with the visible and invisible option -->
+                        <div class="password_container">
+
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required>
+
+                            <button type="button" class="toggle_password" data-target="password"
+                                aria-label="Show password">
+                                Show
+                            </button>
+
+                        </div>
+
+                        <p class="error_display" id="password_error"></p>
+
+                    </div>
+                
+                <!-- Button to submit the login form -->
+                </div>
+                <div class="form_buttons">
+                    <button type="submit" id="login">Log In</button>
+                </div>
+
+                <!-- Sign up link for first time user -->
+                <p class="signup_link">
+                    Don't have an account?
+                    <a href="register.html">Sign up</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <!-- Website copyright and location of the store-->
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
+
+    <!-- Javascripts for login validility and password visibility -->
+    <script src="js/login.js"></script>
+    <script src="js/password_toggle.js"></script>
+</body>
+
+</html>

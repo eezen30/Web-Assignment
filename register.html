@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--The external CSS stylesheet link for the registration page-->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/authentication_deco.css">
+
+    <!-- This js link is for changing the dark and light modes -->
+    <script src="js/theme.js"></script>
+
+    <title>Registration</title>
+  <script src="js/cart.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Link to skip navigation and access to the main page-->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared website header and navigation -->
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            <!-- Website logo linking to the logo "Rewind Vault" -->
+            <a class="logo" href="index.html">Rewind Vault</a>
+
+            <!-- Navigation links -->
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
+
+            <!-- Cart, Sign In and Theme Button -->
+            <div class="site-header__actions">
+
+                <a class="header-link" href="cart.html">
+                    Cart (<span id="cart-count" aria-live="polite">0</span>)
+                </a>
+
+                <a class="header-link" id="auth-link" href="login.html">
+                    Sign in
+                </a>
+
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+                    &#9728;
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content of the registration page -->
+    <main id="main-content">
+
+        <!-- Display content on the left side of the website -->
+        <div class="left_container">
+            <img src="images/authentication_image.jpg" alt="Album picture">
+        </div>
+
+        <!-- Display content on the right side of the website -->
+        <div class="right_container">
+            <h1>Create an Account</h1>
+
+            <!-- Display the progress bar of the stages of the registration -->
+            <div class="progress_indicator">
+
+                <div class="progress_steps activate" id="progress_1">
+                    <span class="step_number">1</span>
+                    <span class="step_description">Personal</span>
+                </div>
+
+                <div class="progress_steps" id="progress_2">
+                    <span class="step_number">2</span>
+                    <span class="step_description">Account</span>
+                </div>
+
+                <div class="progress_steps" id="progress_3">
+                    <span class="step_number">3</span>
+                    <span class="step_description">Confirmation</span>
+                </div>
+
+            </div>
+
+            <!-- Three steps of account registration form -->
+            <form id="registration_page">
+
+                <!-- Collect username, full name and phone number -->
+                <section id="step1">
+                    <h2>Personal Information</h2>
+
+                    <div class="form_rows">
+
+                        <label for="username">Username:</label>
+
+                        <div class="input_container">
+
+                            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                            <p class="error_display" id="username_error"></p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form_rows">
+
+                        <label for="full_name">Full Name:</label>
+
+                        <div class="input_container">
+                            <input type="text" id="full_name" name="full_name" placeholder="Enter your full name"
+                                required>
+                            <p class="error_display" id="full_name_error"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="form_rows">
+                        <label for="phone_number">Phone Number:</label>
+
+                        <div class="input_container">
+                            <input type="tel" id="phone_number" name="phone_number" placeholder="Enter phone number"
+                                required>
+                            <p class="error_display" id="phone_number_error"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="form_buttons">
+                        <button type="button" id="next1">Next</button>
+                    </div>
+                </section>
+
+                <!-- collect email and password -->
+                <section id="step2">
+                    <h2>Account Information</h2>
+
+                    <div class="form_rows">
+
+                        <label for="email">Email:</label>
+
+                        <div class="input_container">
+                            <input type="email" id="email" name="email" placeholder="xxx@gmail.com" required>
+                            <p class="error_display" id="email_error"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="form_rows">
+                        <label for="password">Password:</label>
+
+                        <div class="input_container">
+
+                            <div class="password_container">
+
+                                <input type="password" id="password" name="password" placeholder="Enter your password"
+                                    required>
+
+                                <button type="button" class="toggle_password" data-target="password"
+                                    aria-label="Show password">
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <p class="error_display" id="password_error"></p>
+
+                        </div>
+                    </div>
+
+                    <div class="form_rows">
+                        <label for="confirm_password">Confirm Password:</label>
+
+                        <div class="input_container">
+
+                            <!-- password inputs with visible or invisible option-->
+                            <div class="password_container">
+
+                                <input type="password" id="confirm_password" name="confirm_password"
+                                    placeholder="Confirm your password" required>
+
+                                <button type="button" class="toggle_password" data-target="confirm_password"
+                                    aria-label="Show confirm password">
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <p class="error_display" id="confirm_password_error"></p>
+
+                        </div>
+                    </div>
+
+                    <div class="form_buttons">
+                        <button type="button" id="back2">Back</button>
+                        <button type="button" id="next2">Next</button>
+                    </div>
+                </section>
+
+                <!-- Allow user to confirm with information entered before submit the registration form-->
+                <section id="step3">
+                    <h2>Confirmation</h2>
+                    <p>Please review your information before creating your account.</p>
+                    <div id="registration_summary">
+                        <p>Username: <span id="final_username"></span></p>
+                        <p>Full name: <span id="final_full_name"></span></p>
+                        <p>Phone number: <span id="final_phone_number"></span></p>
+                        <p>Email: <span id="final_email"></span></p>
+                    </div>
+
+                    <!-- Require user to agree if the information is correct or not -->
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">I agree to the terms and conditions</label>
+
+                    <div class="form_buttons">
+                        <button type="button" id="back3">Back</button>
+                        <button type="submit" id="register">Create account</button>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </main>
+
+    <!-- Website copyright and location of the store-->
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
+
+    <!-- javascripts for registration validation and password visilibility-->
+    <script src="js/register.js"></script>
+    <script src="js/password_toggle.js"></script>
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-/* Default colours*/
+﻿/* Default colours*/
 :root {
   --bg: #eee7d6;
   --body: #fbf7ed;
@@ -55,68 +55,22 @@ button {
 }
 
 
-header {
-  border-bottom: 1px solid var(--rule);
+/* Header and footer are styled by style.css (shared with the other pages).
+   Only restore the font / line-height they get from style.css's body, because
+   this page's body uses a different font. */
+.site-header {
+  font-family: "Times New Roman", roboto, sans-serif;
+}
+
+.site-header,
+.site-footer {
+  line-height: 1.7;
 }
 
 /* Controls the content width and centres it horizontally */
-.bar,
 main {
   width: min(90%, 65rem);
   margin-inline: auto;
-}
-
-/* Uses Flexbox to arrange navigation items horizontally */
-.bar,
-nav,
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  flex-wrap: wrap;
-}
-
-.bar {
-  padding-block: .75rem;
-}
-
-.bar a {
-  text-decoration: none;
-}
-
-/* Styles the website name and adds a dividing line */
-.bar > a {
-  font: bold 1.35rem var(--serif);
-  padding-right: 1.1rem;
-  border-right: 1px solid var(--rule);
-}
-
-nav,
-.actions {
-  font-size: .9rem;
-}
-
-/* Underlines the current page and hovered navigation links */
-.bar a:hover,
-nav [aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: .35rem;
-}
-
-/* Pushes the action buttons to the right */
-.actions {
-  margin-left: auto;
-}
-
-/* Creates a circular theme toggle button */
-#theme-toggle {
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-  color: var(--text);
-  background: transparent;
 }
 
 /* Creates a two-column layout for the form and review list */
@@ -335,15 +289,6 @@ button[type="submit"]:hover {
   margin: 0;
 }
 
-/* Styles the website footer */
-footer {
-  background: #372411;
-  color: #fff5df;
-  padding: 1.25rem 5%;
-  text-align: center;
-  font-family: var(--serif);
-}
-
 /* Changes the layout to one column on smaller screens */
 @media (max-width: 52rem) {
   main {
@@ -358,26 +303,11 @@ footer {
 
 /* Adjusts navigation and layout for mobile devices */
 @media (max-width: 38rem) {
-  nav {
-    order: 1;
-    width: 100%;
-    gap: .85rem;
-  }
-
-  .bar {
-    gap: .65rem;
-  }
-
   .record {
     display: none;
   }
 
   .intro {
     padding-block:10px;
-  }
-
-  .bar > a {
-    border: 0;
-    padding: 0;
   }
 }

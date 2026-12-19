@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Rewind Vault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body class="vinyl-product">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html">Rewind Vault</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <a class="header-link" href="cart.html" aria-current="page">Cart (<span id="cart-count" aria-live="polite">0</span>)</a>
+        <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">&#9728;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1 class="page-title">Checkout</h1>
+
+    <div class="checkout">
+
+      <!-- ===== Left: contact, delivery, payment (layout preview only, nothing is sent) ===== -->
+      <form class="checkout__form" aria-label="Checkout details" onsubmit="return false">
+
+        <h2>Contact</h2>
+        <input type="email" aria-label="Email" placeholder="Email" autocomplete="email">
+        <label class="checkout__check"><input type="checkbox"> Email me with news and offers</label>
+
+        <h2>Delivery</h2>
+        <select aria-label="Country/Region">
+          <option>Malaysia</option>
+          <option>Singapore</option>
+        </select>
+        <div class="checkout__row">
+          <input type="text" aria-label="First name" placeholder="First name" autocomplete="given-name">
+          <input type="text" aria-label="Last name" placeholder="Last name" autocomplete="family-name">
+        </div>
+        <input type="text" aria-label="Address" placeholder="Address" autocomplete="street-address">
+        <input type="text" aria-label="Apartment, suite, etc." placeholder="Apartment, suite, etc. (optional)">
+        <div class="checkout__row">
+          <input type="text" aria-label="Postcode" placeholder="Postcode" autocomplete="postal-code">
+          <input type="text" aria-label="City" placeholder="City" autocomplete="address-level2">
+          <select aria-label="State/territory">
+            <option>Kuala Lumpur</option>
+            <option>Selangor</option>
+            <option>Penang</option>
+            <option>Johor</option>
+          </select>
+        </div>
+        <input type="tel" aria-label="Phone" placeholder="Phone" autocomplete="tel">
+        <label class="checkout__check"><input type="checkbox"> Text me with news and offers</label>
+
+        <h2>Shipping method</h2>
+        <p class="checkout__note">Enter your shipping address to view available shipping methods.</p>
+
+        <h2>Payment</h2>
+        <div class="checkout__options">
+          <label class="checkout__option"><input type="radio" name="payment" checked> Credit card</label>
+          <label class="checkout__option"><input type="radio" name="payment"> Online banking</label>
+        </div>
+        <input type="text" aria-label="Card number" placeholder="Card number" inputmode="numeric" autocomplete="off">
+        <div class="checkout__row">
+          <input type="text" aria-label="Expiration date" placeholder="Expiration date (MM / YY)" autocomplete="off">
+          <input type="text" aria-label="Security code" placeholder="Security code" autocomplete="off">
+        </div>
+        <input type="text" aria-label="Name on card" placeholder="Name on card" autocomplete="off">
+
+        <button class="vinyl-product__add" id="pay-button" type="button">Pay now</button>
+        <p class="vinyl-product__status" id="checkout-status" role="status"></p>
+      </form>
+
+      <!-- ===== Right: order summary (filled in by js/cart.js) ===== -->
+      <aside class="checkout__summary" aria-label="Order summary">
+        <div id="cart-items"></div>
+
+        <p class="checkout__line"><span>Subtotal &middot; <span id="cart-count-text">0 items</span></span><span id="cart-subtotal">RM0.00</span></p>
+        <p class="checkout__line"><span>Shipping</span><span>Enter shipping address</span></p>
+        <p class="checkout__line checkout__line--total"><strong>Total</strong><strong id="cart-total">RM0.00</strong></p>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+  </footer>
+</body>
+</html>
