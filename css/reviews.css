@@ -1,7 +1,7 @@
-﻿/* Default colours*/
+/* Default colours*/
 :root {
   --bg: #eee7d6;
-  --body: #fbf7ed;
+  --review-surface: #fbf7ed;
   --text: #322719;
   --muted: #655b4b;
   --gold: #805b1e;
@@ -16,7 +16,7 @@
 /* Dark mode colours */
 :root[data-theme="dark"] {
   --bg: #242018;
-  --body: #30291f;
+  --review-surface: #30291f;
   --text: #fff4dc;
   --muted: #d3c5af;
   --gold: #e4c175;
@@ -138,7 +138,7 @@ h1 em {
 /* Styles the review form and review display sections */
 main section {
   min-width: 0;
-  background: var(--body);
+  background: var(--review-surface);
   border-top: 2px solid var(--rule);
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
@@ -243,7 +243,7 @@ textarea {
   min-height: 8rem;
   padding: .8rem;
   resize: vertical;
-  background: var(--body);
+  background: var(--review-surface);
   color: var(--text);
   border: 1px solid var(--muted);
   font: inherit;
