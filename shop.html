@@ -1,53 +1,99 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop vinyl records, turntables and music players at Rewind Vault, Kuala Lumpur.">
-  <title>Shop | Rewind Vault</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/theme.js"></script>
-  <script src="js/cart.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop vinyl records, turntables and music players at Rewind Vault, Kuala Lumpur.">
+    <title>Shop | Rewind Vault</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/catalogue.css">
+    <script src="js/theme.js"></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalogue.js" defer></script>
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/auth.js" defer></script>
 </head>
+
 <body>
 
-  <!-- Skip link: lets keyboard users jump straight to the main content -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Skip link: lets keyboard users jump straight to the main content -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- ===== Header: logo | main links ........ cart, sign in, theme ===== -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="logo" href="index.html">Rewind Vault</a>
+    <!-- ===== Header: logo | main links ........ cart, sign in, theme ===== -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="logo" href="index.html">Rewind Vault</a>
 
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html" aria-current="page">Shop</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="team.html">Team</a></li>
-        </ul>
-      </nav>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" aria-current="page">Shop</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+            </nav>
 
-      <div class="site-header__actions">
-        <a class="header-link" href="cart.html">Cart (<span id="cart-count" aria-live="polite">0</span>)</a>
-        <a class="header-link" id="auth-link" href="login.html">Sign in</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">&#9728;</button>
-      </div>
-    </div>
-  </header>
+            <!-- ===== Product search ===== -->
+            <div class="catalogue-search">
+                <input class="catalogue-search__input" id="product-search" type="search"
+                    placeholder="What are you looking for?" aria-label="Search products"
+                    aria-controls="search-dropdown">
 
-  <!-- ===== Main content ===== -->
-  <main id="main-content">
+                <span class="catalogue-search__icon" aria-hidden="true"></span>
 
+                <div class="catalogue-search__dropdown" id="search-dropdown" hidden>
 
+                    <!-- Trending searches -->
+                    <div class="catalogue-search__trending">
+                        <h2 class="catalogue-search__title">Trending Searches</h2>
 
-    <section class="shelf" aria-labelledby="western-heading">
-      <div class="shelf__header">
-        <h2 id="western-heading" class="shelf__title">Western Vinyl</h2>
-      </div>
+                        <button class="catalogue-search__button" type="button">Taylor Swift</button>
+                        <button class="catalogue-search__button" type="button">Michael Jackson</button>
+                        <button class="catalogue-search__button" type="button">Jay Chou</button>
+                        <button class="catalogue-search__button" type="button">Sony Walkman</button>
+                    </div>
 
-<div class="record-grid">
+                    <!-- Product categories -->
+                    <div class="catalogue-search__categories">
+                        <h2 class="catalogue-search__title">Categories</h2>
+
+                        <button class="catalogue-search__button" type="button" data-category="western-heading">Western
+                            Vinyl</button>
+
+                        <button class="catalogue-search__button" type="button" data-category="chinese-heading">Chinese
+                            Vinyl</button>
+
+                        <button class="catalogue-search__button" type="button"
+                            data-category="players-heading">Turntables &amp; Players</button>
+
+                        <button class="catalogue-search__button" type="button" data-category="radios-heading">Radios
+                            &amp; Speakers</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="site-header__actions">
+                <a class="header-link" href="cart.html">Cart (<span id="cart-count" aria-live="polite">0</span>)</a>
+                <a class="header-link" id="auth-link" href="login.html">Sign in</a>
+                <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Switch to light mode">&#9728;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main id="main-content">
+
+        <p class="catalogue-search__status" id="search-status" aria-live="polite" hidden></p>
+        <section class="shelf" aria-labelledby="western-heading">
+            <div class="shelf__header">
+                <h2 id="western-heading" class="shelf__title">Western Vinyl</h2>
+            </div>
+
+            <div class="record-grid">
 
                 <article class="record-card">
                     <a class="record-card__link" href="vinyl/bad.html">
@@ -313,14 +359,14 @@
 
 
             </div>
-    </section>
+        </section>
 
-    <section class="shelf" aria-labelledby="chinese-heading">
-      <div class="shelf__header">
-        <h2 id="chinese-heading" class="shelf__title">Chinese Vinyl</h2>
-      </div>
+        <section class="shelf" aria-labelledby="chinese-heading">
+            <div class="shelf__header">
+                <h2 id="chinese-heading" class="shelf__title">Chinese Vinyl</h2>
+            </div>
 
-<div class="record-grid">
+            <div class="record-grid">
 
                 <!-- 1. Eason Chan - U87 -->
                 <article class="record-card">
@@ -673,14 +719,14 @@
                 </article>
 
             </div>
-    </section>
+        </section>
 
-    <section class="shelf" aria-labelledby="players-heading">
-      <div class="shelf__header">
-        <h2 id="players-heading" class="shelf__title">Turntables &amp; Players</h2>
-      </div>
+        <section class="shelf" aria-labelledby="players-heading">
+            <div class="shelf__header">
+                <h2 id="players-heading" class="shelf__title">Turntables &amp; Players</h2>
+            </div>
 
-<div class="gear-grid">
+            <div class="gear-grid">
 
                 <!-- 1. Technics SL-1200 -->
                 <article class="record-card">
@@ -800,84 +846,91 @@
                 </article>
 
             </div>
-    </section>
+        </section>
 
-  
-    <section class="shelf" aria-labelledby="radios-heading">
-      <div class="shelf__header">
-        <h2 id="radios-heading" class="shelf__title">Radios &amp; Speakers</h2>
-      </div>
 
-      <div class="gear-grid">
-
-        <article class="record-card">
-          <a class="record-card__link" href="radio/retro-portable-radio.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio1.jpg" alt="Orange portable radio with a carry handle" loading="lazy">
+        <section class="shelf" aria-labelledby="radios-heading">
+            <div class="shelf__header">
+                <h2 id="radios-heading" class="shelf__title">Radios &amp; Speakers</h2>
             </div>
-            <h3 class="record-card__title">Retro Portable Radio</h3>
-          </a>
-          <p class="record-card__price">RM250<span class="record-card__cents">.00</span></p>
-        </article>
 
-        <article class="record-card">
-          <a class="record-card__link" href="radio/sony-walkman.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio2.jpg" alt="Sony Walkman cassette player and headphones" loading="lazy">
+            <div class="gear-grid">
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/retro-portable-radio.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio1.jpg"
+                                alt="Orange portable radio with a carry handle" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Retro Portable Radio</h3>
+                    </a>
+                    <p class="record-card__price">RM250<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/sony-walkman.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio2.jpg"
+                                alt="Sony Walkman cassette player and headphones" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Sony Walkman</h3>
+                    </a>
+                    <p class="record-card__price">RM500<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/national-panasonic-rx.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio3.jpg"
+                                alt="National Panasonic boombox with two speakers" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">National Panasonic RX</h3>
+                    </a>
+                    <p class="record-card__price">RM1,050<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/marshall-stanmore.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio5.jpg"
+                                alt="Marshall speaker with a woven grille" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Marshall Stanmore Bluetooth Speaker</h3>
+                    </a>
+                    <p class="record-card__price">RM710<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/turntable-with-cabinet.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio6.jpg"
+                                alt="Turntable on a wooden cabinet filled with records" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Turntable with Wooden Vinyl Storage Cabinet</h3>
+                    </a>
+                    <p class="record-card__price">RM3,320<span class="record-card__cents">.00</span></p>
+                </article>
+
+                <article class="record-card">
+                    <a class="record-card__link" href="radio/wooden-tabletop-radio.html">
+                        <div class="record-card__photo-frame">
+                            <img class="record-card__photo record-card__photo--contain" src="images/radio7.jpg"
+                                alt="Vintage radio in a wooden cabinet" loading="lazy">
+                        </div>
+                        <h3 class="record-card__title">Vintage Wooden Tabletop Radio</h3>
+                    </a>
+                    <p class="record-card__price">RM930<span class="record-card__cents">.00</span></p>
+                </article>
+
             </div>
-            <h3 class="record-card__title">Sony Walkman</h3>
-          </a>
-          <p class="record-card__price">RM500<span class="record-card__cents">.00</span></p>
-        </article>
+        </section>
+    </main>
 
-        <article class="record-card">
-          <a class="record-card__link" href="radio/national-panasonic-rx.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio3.jpg" alt="National Panasonic boombox with two speakers" loading="lazy">
-            </div>
-            <h3 class="record-card__title">National Panasonic RX</h3>
-          </a>
-          <p class="record-card__price">RM1,050<span class="record-card__cents">.00</span></p>
-        </article>
-
-        <article class="record-card">
-          <a class="record-card__link" href="radio/marshall-stanmore.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio5.jpg" alt="Marshall speaker with a woven grille" loading="lazy">
-            </div>
-            <h3 class="record-card__title">Marshall Stanmore Bluetooth Speaker</h3>
-          </a>
-          <p class="record-card__price">RM710<span class="record-card__cents">.00</span></p>
-        </article>
-
-        <article class="record-card">
-          <a class="record-card__link" href="radio/turntable-with-cabinet.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio6.jpg" alt="Turntable on a wooden cabinet filled with records" loading="lazy">
-            </div>
-            <h3 class="record-card__title">Turntable with Wooden Vinyl Storage Cabinet</h3>
-          </a>
-          <p class="record-card__price">RM3,320<span class="record-card__cents">.00</span></p>
-        </article>
-
-        <article class="record-card">
-          <a class="record-card__link" href="radio/wooden-tabletop-radio.html">
-            <div class="record-card__photo-frame">
-              <img class="record-card__photo record-card__photo--contain" src="images/radio7.jpg" alt="Vintage radio in a wooden cabinet" loading="lazy">
-            </div>
-            <h3 class="record-card__title">Vintage Wooden Tabletop Radio</h3>
-          </a>
-          <p class="record-card__price">RM930<span class="record-card__cents">.00</span></p>
-        </article>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
-  </footer>
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
+    </footer>
 
 </body>
+
 </html>

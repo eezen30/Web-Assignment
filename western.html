@@ -8,8 +8,14 @@
     <title>Western Records | Rewind Vault</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/catalogue.css">
+
     <script src="js/theme.js"></script>
-  <script src="js/cart.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/sorting.js" defer></script>
+    <script src="js/catalogue.js" defer></script>
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="js/auth.js" defer></script>
 </head>
 
 <body>
@@ -48,6 +54,22 @@
         <h1 class="page-title">Western Vinyl Collection</h1>
 
         <section class="shelf">
+
+            <!-- ===== Collection sorting ===== -->
+            <div class="catalogue-sort">
+                <p class="catalogue-sort__count" id="product-count"></p>
+
+                <select class="catalogue-sort__select" id="product-sort" aria-label="Sort products">
+
+                    <option value="" disabled selected>Sort By: Default</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="az">Name: A-Z</option>
+                    <option value="za">Name: Z-A</option>
+
+                </select>
+            </div>
+
             <div class="record-grid">
 
                 <article class="record-card">
