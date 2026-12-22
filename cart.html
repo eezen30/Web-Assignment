@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart | Rewind Vault</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  
   <script src="js/theme.js"></script>
+  <!--  Load the shared authentication functions  -->
   <script src="js/cart.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </head>
+
 <body class="vinyl-product">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -24,7 +30,8 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <a class="header-link" href="cart.html" aria-current="page">Cart (<span id="cart-count" aria-live="polite">0</span>)</a>
+        <a class="header-link" href="cart.html" aria-current="page">Cart (<span id="cart-count"
+            aria-live="polite">0</span>)</a>
         <a class="header-link" id="auth-link" href="login.html">Sign in</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">&#9728;</button>
       </div>
@@ -36,7 +43,7 @@
 
     <div class="checkout">
 
-      <!-- ===== Left: contact, delivery, payment (layout preview only, nothing is sent) ===== -->
+      <!-- Left: contact, delivery, payment (layout preview only, nothing is sent) -->
       <form class="checkout__form" aria-label="Checkout details" onsubmit="return false">
 
         <h2>Contact</h2>
@@ -86,13 +93,15 @@
         <p class="vinyl-product__status" id="checkout-status" role="status"></p>
       </form>
 
-      <!-- ===== Right: order summary (filled in by js/cart.js) ===== -->
+      <!-- Right: order summary (filled in by js/cart.js) -->
       <aside class="checkout__summary" aria-label="Order summary">
         <div id="cart-items"></div>
 
-        <p class="checkout__line"><span>Subtotal &middot; <span id="cart-count-text">0 items</span></span><span id="cart-subtotal">RM0.00</span></p>
+        <p class="checkout__line"><span>Subtotal &middot; <span id="cart-count-text">0 items</span></span><span
+            id="cart-subtotal">RM0.00</span></p>
         <p class="checkout__line"><span>Shipping</span><span>Enter shipping address</span></p>
-        <p class="checkout__line checkout__line--total"><strong>Total</strong><strong id="cart-total">RM0.00</strong></p>
+        <p class="checkout__line checkout__line--total"><strong>Total</strong><strong id="cart-total">RM0.00</strong>
+        </p>
       </aside>
 
     </div>
@@ -101,5 +110,41 @@
   <footer class="site-footer">
     <p>&copy; 2026 Rewind Vault. Kuala Lumpur, Malaysia.</p>
   </footer>
+  <!-- Display an authentication popup when a user attempts to check out -->
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-dialog-title">
+
+    <form method="dialog">
+      <button class="auth-dialog__close" aria-label="Close popup">
+        &times;
+      </button>
+    </form>
+
+    <h2 id="auth-dialog-title">Sign in to continue</h2>
+
+    <p>
+      Please sign in or create an account to complete
+      your purchase. Your cart items will be saved.
+    </p>
+
+    <div class="auth-dialog__actions">
+
+      <a class="auth-dialog__primary" href="login.html?redirect=cart.html">
+        Sign in
+      </a>
+
+      <a class="auth-dialog__secondary" href="register.html?redirect=cart.html">
+        Create an account
+      </a>
+
+    </div>
+
+    <form method="dialog">
+      <button class="auth-dialog__cancel">
+        Cancel
+      </button>
+    </form>
+
+  </dialog>
 </body>
+
 </html>

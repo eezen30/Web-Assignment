@@ -1,0 +1,172 @@
+/* ===== Header account container ===== */
+
+.auth-account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+/* Personalised greeting */
+
+.auth-greeting {
+    color: var(--accent);
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Logout button */
+
+.auth-logout {
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--border);
+    padding: 2px 0 2px 10px;
+    color: var(--muted);
+    font-family: var(--body);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.auth-logout:hover {
+    color: var(--accent);
+}
+
+.auth-logout:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* User icon */
+
+.auth-user-icon {
+    position: relative;
+    display: inline-block;
+    width: 16px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.auth-user-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.auth-user-icon::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 1px;
+    width: 12px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    border-radius: 8px 8px 3px 3px;
+}
+
+/* ===== Checkout authentication popup ===== */
+
+.auth-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(420px, 90vw);
+    max-height: 90vh;
+    padding: 2rem;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.auth-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+.auth-dialog h2 {
+    color: var(--accent);
+    font-family: var(--heading);
+    margin-bottom: 1rem;
+}
+
+.auth-dialog p {
+    color: var(--muted);
+    font-family: var(--body);
+    margin-bottom: 1.5rem;
+}
+
+.auth-dialog__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-dialog__primary,
+.auth-dialog__secondary {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: var(--body);
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.auth-dialog__primary {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.auth-dialog__primary:hover {
+    opacity: 0.85;
+}
+
+.auth-dialog__secondary {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.auth-dialog__secondary:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.auth-dialog__close {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.auth-dialog__cancel {
+    margin-top: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--body);
+    cursor: pointer;
+}
+
+.auth-dialog__close:hover,
+.auth-dialog__cancel:hover {
+    color: var(--accent);
+}

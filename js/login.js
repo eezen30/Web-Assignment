@@ -1,7 +1,6 @@
 
 // Excecute login function when form is submitted 
-document.getElementById("login_page").addEventListener("submit", function(event) {
-
+document.getElementById("login_page").addEventListener("submit", async function (event) {
     // Prevent default form submission 
     event.preventDefault();
 
@@ -61,12 +60,40 @@ document.getElementById("login_page").addEventListener("submit", function(event)
         return;
     }
 
+    // Retrieve the registered password hash
+    let registered_password_hash = localStorage.getItem("registered_password_hash");
+
+    // Check whether a password has been registered
+    if (registered_password_hash === null) {
+        password_error.textContent = "Please register your account again.";
+        return;
+    }
+
+    // Hash the password entered during login
+    let entered_password_hash = await hashPassword(password);
+
+    // Compare the entered password with the registered password
+    if (entered_password_hash !== registered_password_hash) {
+        password_error.textContent = "Incorrect password.";
+        return;
+    }
+
     // store this successfully_logged_in in localstorage
     localStorage.setItem("successfully_logged_in", "true");
 
     alert("Login successful! Welcome back.");
 
-    // Redirect user to homepage
-    window.location.href = "index.html";
+    // Redirect user to homepage or checkout
+    window.location.href = getAuthRedirect();
 
 });
+
+// Preserve checkout redirection when switching to registration
+if (getAuthRedirect() === "cart.html") {
+
+    const signupLink = document.querySelector('a[href="register.html"]');
+
+    if (signupLink) {
+        signupLink.href = "register.html?redirect=cart.html";
+    }
+}

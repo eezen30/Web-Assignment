@@ -150,7 +150,7 @@ document.getElementById("back3").addEventListener("click", function() {
 
 
 //Final registration submission
-document.getElementById("registration_page").addEventListener("submit", function(event) {
+document.getElementById("registration_page").addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -165,14 +165,29 @@ document.getElementById("registration_page").addEventListener("submit", function
         return;
     }
 
-    // Store registered username and email in local storage
+    // Retrieve and hash the registered password
+    let password = document.getElementById("password").value;
+    let hashed_password = await hashPassword(password);
+
+    // Store registered account information in local storage
     localStorage.setItem("registered_username", document.getElementById("username").value.trim());
     localStorage.setItem("registered_email", document.getElementById("email").value.trim());
+    localStorage.setItem("registered_password_hash", hashed_password);
     localStorage.setItem("successfully_logged_in", "true");
 
     alert("Account is created successfully");
 
-    // Redirect to homepage
-    window.location.href = "index.html";
+    // Redirect to homepage or checkout
+    window.location.href = getAuthRedirect();
 
 });
+
+// Preserve checkout redirection when switching to login
+if (getAuthRedirect() === "cart.html") {
+
+    const loginLink = document.querySelector('a[href="login.html"]');
+
+    if (loginLink) {
+        loginLink.href = "login.html?redirect=cart.html";
+    }
+}

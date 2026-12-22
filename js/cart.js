@@ -113,15 +113,29 @@ if (itemsBox) {
     renderCart();
   });
 
+  
   // "Pay now" (demo only: no payment is taken)
   document.querySelector("#pay-button").addEventListener("click", () => {
+
     const status = document.querySelector("#checkout-status");
+
+    // Prevent user from wanting to checkout when the cart is empty
     if (loadCart().length === 0) {
       status.textContent = "Your cart is empty.";
       return;
     }
+
+    // Check if the user is logged in or not before allowing them to purchase
+    if (!isLoggedIn()) {
+      // display a pop up if user not log in
+      document.getElementById("auth-dialog").showModal();
+      return;
+    }
+
+    // Empty the cart after the simulation purchase
     saveCart([]);
     renderCart();
+
     status.textContent = "Thank you! Your order has been placed. (Demo: no payment was taken.)";
   });
 
