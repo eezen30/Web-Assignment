@@ -1,0 +1,157 @@
+/* ===== Product search ===== */
+.catalogue-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 380px;
+  margin-left: auto;
+  order: 1;
+}
+
+/* Search input */
+.catalogue-search__input {
+  width: 100%;
+  padding: 0.6rem 2.8rem 0.6rem 1rem;
+  font: 1rem var(--body);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+}
+
+.catalogue-search__input::placeholder {
+  color: var(--muted);
+}
+
+.catalogue-search__input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Search dropdown */
+.catalogue-search__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+  padding: var(--space-m);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+.catalogue-search__dropdown[hidden] {
+  display: none;
+}
+
+/* Trending searches and categories */
+.catalogue-search__title {
+  font: 1.1rem var(--heading);
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.catalogue-search__categories {
+  margin-top: var(--space-m);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--border);
+}
+
+/* Search icon */
+.catalogue-search__icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+
+.catalogue-search__icon::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 1.5px;
+  background: var(--muted);
+  right: -5px;
+  bottom: -3px;
+  transform: rotate(45deg);
+}
+
+/* Dropdown buttons */
+.catalogue-search__button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font: 0.95rem var(--body);
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.catalogue-search__button:hover,
+.catalogue-search__button:focus-visible {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+/* ===== Product search results ===== */
+.shelf[hidden],
+.record-card[hidden],
+.catalogue-search__status[hidden] {
+  display: none;
+}
+
+.catalogue-search__status {
+  font: 1rem var(--body);
+  color: var(--muted);
+  margin-bottom: var(--space-m);
+}
+
+/* ===== Collection sorting ===== */
+.catalogue-sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalogue-sort__count {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.catalogue-sort__select {
+  width: 250px;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.catalogue-sort__select:hover,
+.catalogue-sort__select:focus {
+  border-color: var(--text);
+}
+
+/* Keep the search bar close to the header actions */
+@media (min-width: 1024px) {
+  .site-header__actions {
+    margin-left: 0;
+  }
+}
