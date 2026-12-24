@@ -1,7 +1,7 @@
 /* Default colours*/
 :root {
   --bg: #eee7d6;
-  --body: #fbf7ed;
+  --review-surface: #fbf7ed;
   --text: #322719;
   --muted: #655b4b;
   --gold: #805b1e;
@@ -16,7 +16,7 @@
 /* Dark mode colours */
 :root[data-theme="dark"] {
   --bg: #242018;
-  --body: #30291f;
+  --review-surface: #30291f;
   --text: #fff4dc;
   --muted: #d3c5af;
   --gold: #e4c175;
@@ -55,68 +55,22 @@ button {
 }
 
 
-header {
-  border-bottom: 1px solid var(--rule);
+/* Header and footer are styled by style.css (shared with the other pages).
+   Only restore the font / line-height they get from style.css's body, because
+   this page's body uses a different font. */
+.site-header {
+  font-family: "Times New Roman", roboto, sans-serif;
+}
+
+.site-header,
+.site-footer {
+  line-height: 1.7;
 }
 
 /* Controls the content width and centres it horizontally */
-.bar,
 main {
   width: min(90%, 65rem);
   margin-inline: auto;
-}
-
-/* Uses Flexbox to arrange navigation items horizontally */
-.bar,
-nav,
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  flex-wrap: wrap;
-}
-
-.bar {
-  padding-block: .75rem;
-}
-
-.bar a {
-  text-decoration: none;
-}
-
-/* Styles the website name and adds a dividing line */
-.bar > a {
-  font: bold 1.35rem var(--serif);
-  padding-right: 1.1rem;
-  border-right: 1px solid var(--rule);
-}
-
-nav,
-.actions {
-  font-size: .9rem;
-}
-
-/* Underlines the current page and hovered navigation links */
-.bar a:hover,
-nav [aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: .35rem;
-}
-
-/* Pushes the action buttons to the right */
-.actions {
-  margin-left: auto;
-}
-
-/* Creates a circular theme toggle button */
-#theme-toggle {
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-  color: var(--text);
-  background: transparent;
 }
 
 /* Creates a two-column layout for the form and review list */
@@ -184,7 +138,7 @@ h1 em {
 /* Styles the review form and review display sections */
 main section {
   min-width: 0;
-  background: var(--body);
+  background: var(--review-surface);
   border-top: 2px solid var(--rule);
   padding: clamp(1.25rem, 3vw, 2.25rem);
 }
@@ -289,7 +243,7 @@ textarea {
   min-height: 8rem;
   padding: .8rem;
   resize: vertical;
-  background: var(--body);
+  background: var(--review-surface);
   color: var(--text);
   border: 1px solid var(--muted);
   font: inherit;
@@ -303,16 +257,25 @@ textarea {
 }
 
 /* Styles the submit review button */
+
 button[type="submit"] {
-  background: var(--button);
-  color: var(--on-button);
-  border: 0;
-  border-radius: .25rem;
-  padding: .7rem 1.35rem;
+    padding: 0.2rem 1rem;
+    background-color: var(--mustard);
+    color: var(--on-mustard);
+    border: 2px solid var(--mustard);
+    border-radius: 0;
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.7;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-button[type="submit"]:hover {
-  text-decoration: underline;
+button[type="submit"]:hover,
+button[type="submit"]:focus-visible {
+    background-color: transparent;
+    color: var(--accent);
 }
 
 /* Removes the default bullet points from the review list */
@@ -335,15 +298,6 @@ button[type="submit"]:hover {
   margin: 0;
 }
 
-/* Styles the website footer */
-footer {
-  background: #372411;
-  color: #fff5df;
-  padding: 1.25rem 5%;
-  text-align: center;
-  font-family: var(--serif);
-}
-
 /* Changes the layout to one column on smaller screens */
 @media (max-width: 52rem) {
   main {
@@ -358,26 +312,11 @@ footer {
 
 /* Adjusts navigation and layout for mobile devices */
 @media (max-width: 38rem) {
-  nav {
-    order: 1;
-    width: 100%;
-    gap: .85rem;
-  }
-
-  .bar {
-    gap: .65rem;
-  }
-
   .record {
     display: none;
   }
 
   .intro {
     padding-block:10px;
-  }
-
-  .bar > a {
-    border: 0;
-    padding: 0;
   }
 }
